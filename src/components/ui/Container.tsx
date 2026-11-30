@@ -65,7 +65,7 @@ export function PageTitle({ eyebrow, title, muted, children }: { eyebrow: string
   return (
     <Container as="header" className="pb-14 pt-16 sm:pt-24">
       <p className="mb-6 flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.1em] text-fog-400" data-reveal>
-        <span className="font-semibold text-fog-50">David Domínguez®</span>
+        <span className="font-semibold text-fog-50">David Domínguez</span>
         <span className="h-px w-8 bg-fog-500" aria-hidden />
         {eyebrow}
       </p>

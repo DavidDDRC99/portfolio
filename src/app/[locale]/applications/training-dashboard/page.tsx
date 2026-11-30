@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { Container, SectionHeader, Tag, Placeholder } from "@/components/ui/Container";
+import { Container, SectionHeader, Tag } from "@/components/ui/Container";
 
 /**
  * Content comes from David's own description of the app.
- * TODO: once the source code is available in projects/training-app/source-code,
- * verify modules/parameters, add the real stack and screenshots.
+ * TODO(David): once the source code is available in projects/training-app/source-code,
+ * verify modules/parameters, then add back a Screenshots section (desktop + mobile,
+ * from projects/training-app/screenshots) and a Stack section, and drop `preparing`.
  */
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -31,24 +32,16 @@ export default async function TrainingDashboardPage({ params }: Props) {
         <h1 className="max-w-4xl text-4xl font-bold leading-[1.0] tracking-[-0.045em] text-fog-50 sm:text-6xl" data-reveal>{t.title}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fog-300" data-reveal>{t.lead}</p>
         <div className="mt-6 flex flex-wrap gap-2" data-reveal>{t.tags.map((x) => <Tag key={x}>{x}</Tag>)}</div>
+        <p className="mt-8" data-reveal>
+          <span className="inline-flex items-center gap-2 rounded-full bg-warm/10 px-3 py-1 font-mono text-[12px] text-warm">
+            <span className="h-1.5 w-1.5 rounded-full bg-warm" aria-hidden />
+            {t.preparing}
+          </span>
+        </p>
       </Container>
 
       <Container as="section" className="pt-12">
-        <SectionHeader index="01" kicker={t.shotsKicker} title={t.shotsTitle}>
-          <p>{t.shotsLead}</p>
-        </SectionHeader>
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr]" data-reveal>
-          <div className="flex aspect-[16/10] items-center justify-center rounded-2xl border border-dashed border-ink-500 bg-white/40 p-4 text-center">
-            <Placeholder>{t.shotDesktop}</Placeholder>
-          </div>
-          <div className="flex aspect-[9/16] max-h-[420px] items-center justify-center rounded-2xl border border-dashed border-ink-500 bg-white/40 p-4 md:max-h-none">
-            <Placeholder>{t.shotMobile}</Placeholder>
-          </div>
-        </div>
-      </Container>
-
-      <Container as="section" className="pt-24">
-        <SectionHeader index="02" kicker={t.modulesKicker} title={t.modulesTitle}>
+        <SectionHeader index="01" kicker={t.modulesKicker} title={t.modulesTitle}>
           <p>{t.modulesLead}</p>
         </SectionHeader>
         <div className="grid gap-3 md:grid-cols-2" data-reveal>
@@ -66,11 +59,10 @@ export default async function TrainingDashboardPage({ params }: Props) {
             <p className="mt-4 text-sm text-fog-400">{t.paramsNote}</p>
           </div>
         </div>
-        <div className="mt-4"><Placeholder>{t.paramsPending}</Placeholder></div>
       </Container>
 
       <Container as="section" className="pt-24">
-        <SectionHeader index="03" kicker={t.featKicker} title={t.featTitle} />
+        <SectionHeader index="02" kicker={t.featKicker} title={t.featTitle} />
         <div className="grid gap-3 md:grid-cols-3">
           {t.features.map(([k, v]) => (
             <div key={k} className="rounded-2xl bg-ink-850 p-6" data-reveal>
@@ -79,11 +71,6 @@ export default async function TrainingDashboardPage({ params }: Props) {
             </div>
           ))}
         </div>
-      </Container>
-
-      <Container as="section" className="pt-24">
-        <SectionHeader index="04" kicker={t.stackKicker} title={t.stackTitle} />
-        <Placeholder>{t.stackPending}</Placeholder>
       </Container>
 
       <Container className="pt-20">

@@ -21,6 +21,7 @@ export const en = {
     details: "Details",
     allProjects: "← All projects",
     allApplications: "← All applications",
+    supervisor: "Supervisor",
     stack: "Stack",
     next: "Next",
     moreSoon: "More projects will be added here as they are documented.",
@@ -44,7 +45,7 @@ export const en = {
       perDecade: "°C / decade",
       daysDecade: "days / decade",
       years: "years",
-      rmse: "°C RMSE",
+      rmse: "°C test RMSE",
       data30: "30-min data",
     },
     readoutNote: "Live figures from the VO-evolution dataset (Meteocat stations). Trend: Sen's slope, Mann-Kendall test.",
@@ -102,7 +103,6 @@ export const en = {
     title: "Things",
     muted: "I've built",
     lead: "Analysis is half of it. These are tools and systems I designed for my own use and keep running.",
-    pending: "Screenshots and stack pending source review",
   },
   classes: {
     metaDescription: "Private one-to-one lessons with David Domínguez Ruiz. Page in preparation.",
@@ -146,7 +146,7 @@ export const en = {
       ["Stations", "Sabadell ×2, Vacarisses"],
       ["Longest record", "Vacarisses · 30-min"],
       ["Daily observations", "calendar days, all stations"],
-      ["Best ML RMSE", "30-min curve from daily data"],
+      ["Best test RMSE (MLP)", "test set 2021–2026 · 30-min curve from daily data"],
     ],
     subnav: ["Overview", "Stations", "Data", "Trends", "Machine learning", "Method", "Stack"],
     overviewKicker: "Overview",
@@ -188,8 +188,8 @@ export const en = {
     mlTitle: "Reconstructing a day's temperature curve from daily data",
     mlLead: "Sabadell Centre only reports daily values. The aim was to estimate its 30-minute temperature curve using a model trained where both resolutions exist. The task: predict the 48-value (30-min) temperature curve of a day from its daily aggregates.",
     mlBody: (sin: string, mlp: string) =>
-      `The baseline is physical: a sinusoid whose amplitude and phase are fitted to each real day, which is already an optimistic reference. The MLP improves on it from ${sin} to ${mlp} °C RMSE without seeing the day's curve, using a strictly temporal split so no future information leaks into training.`,
-    mlTransfer: "The MLP trained on Sabadell Nord was used to generate a synthetic 30-min temperature series for Sabadell Centre (2008–2026), which only has daily data. Validation RMSE on the Sbd Nord test set: 1.149 °C.",
+      `The baseline is physical: a sinusoid whose amplitude and phase are fitted to each real day, which is already an optimistic reference. On the held-out 2021–2026 test set, the MLP improves on it from ${sin} to ${mlp} °C RMSE without seeing the day's curve, using a strictly temporal split so no future information leaks into training.`,
+    mlTransfer: "The MLP trained on Sabadell Nord was used to generate a synthetic 30-min temperature series for Sabadell Centre (2008–2026), which only has daily data. The model's validation RMSE is 1.149 °C; the 1.18 °C quoted above is its RMSE on the 2021–2026 test set.",
     features: "Features",
     splitNote: (train: string, test: string) => `Train ${train} · Test ${test} · 5-fold GridSearchCV on the training set.`,
     methodKicker: "Methodology",
@@ -369,7 +369,7 @@ export const en = {
       "8 GB of RAM sets a budget: services have to coexist without competing for memory.",
       "Remote access has to be convenient enough to use daily without weakening security.",
     ],
-    chPending: "David: add the specific problems you hit and how you solved them",
+    // TODO(David): add the specific problems you hit and how you solved them (new section, all locales).
   },
 
   /* ── Training dashboard page ───────────────────────────── */
@@ -380,18 +380,15 @@ export const en = {
     title: "One place for very different kinds of training",
     lead: "Elliptical sessions, long jump and calisthenics progressions are measured in completely different ways. This dashboard records all of them in one place, with parameters specific to each exercise, a history of every session and charts to follow progress.",
     tags: ["Responsive dashboard", "Forms", "Charts", "History"],
-    shotsKicker: "Interface",
-    shotsTitle: "Screenshots",
-    shotsLead: "Real captures of the interface will go here.",
-    shotDesktop: "Desktop screenshot · add to projects/training-app/screenshots",
-    shotMobile: "Mobile screenshot",
+    // TODO(David): screenshots (projects/training-app/screenshots), per-module parameters and the real stack
+    // are pending a source-code review. Until then the page shows only this message.
+    preparing: "Page in preparation: screenshots and technical details will be added soon.",
     modulesKicker: "Modules",
     modulesTitle: "Each discipline tracks what matters for it",
     modulesLead: "Exercise-specific parameters instead of one generic form.",
     modulesLabel: "Training modules",
     paramsLabel: "Exercise-specific parameters",
     paramsNote: "Each module uses the subset of parameters that makes sense for it.",
-    paramsPending: "Which parameters each module uses: to be documented from the source code",
     modules: ["Elliptical training", "Long jump", "Front lever", "Back lever", "Abdominal routines"],
     params: ["Training level", "Duration", "Number of sets", "Progression", "Distance", "Training blocks"],
     featKicker: "Features",
@@ -401,9 +398,6 @@ export const en = {
       ["Review", "Historical records per module to see every past session."],
       ["Visualise", "Interactive charts showing progression over time, with visual feedback on each entry."],
     ],
-    stackKicker: "Stack",
-    stackTitle: "Technologies",
-    stackPending: "To be filled in after inspecting the source code",
   },
 };
 

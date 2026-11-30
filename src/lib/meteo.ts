@@ -106,5 +106,5 @@ export const mlResults = {
     { id: "mlp", name: "Multilayer Perceptron", note: "(256, 128), lr 0.01, α 0.001", rmse: 1.177, r2: 0.9719, bias: -0.004 },
   ],
   skipped: [{ name: "XGBoost", note: "Implemented in the pipeline but not installed in the executed run, so it has no reported score." }],
-  transfer: "The MLP trained on Sabadell Nord was used to generate a synthetic 30-min temperature series for Sabadell Centre (2008–2026), which only has daily data. Validation RMSE on the Sbd Nord test set: 1.149 °C.",
+  transfer: "The MLP trained on Sabadell Nord was used to generate a synthetic 30-min temperature series for Sabadell Centre (2008–2026), which only has daily data. Validation RMSE: 1.149 °C (test-set RMSE, 2021–2026: 1.18 °C).",
 };

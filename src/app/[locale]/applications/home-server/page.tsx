@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { Container, SectionHeader, Tag, Placeholder } from "@/components/ui/Container";
+import { Container, SectionHeader, Tag } from "@/components/ui/Container";
 import { ArchitectureDiagram } from "@/components/apps/ArchitectureDiagram";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -69,7 +69,7 @@ export default async function HomeServerPage({ params }: Props) {
         <ul className="grid gap-3 md:grid-cols-2" data-reveal>
           {t.challenges.map((c) => <li key={c} className="flex gap-4 rounded-2xl bg-ink-850 p-6 text-fog-200"><span className="mt-[11px] h-px w-4 shrink-0 bg-warm" aria-hidden />{c}</li>)}
         </ul>
-        <div className="mt-6"><Placeholder>{t.chPending}</Placeholder></div>
+        {/* TODO(David): add the specific problems you hit and how you solved them. */}
       </Container>
 
       <Container className="pt-20">

@@ -52,6 +52,7 @@ export const en: SiteContent = {
   ],
 
   exploring: [
+    "MSc thesis (in progress): pollutant dispersion in the central valley of Andorra with the R-LINE Gaussian model, traffic emissions and persistent thermal inversions",
     "Atmospheric dynamics and NWP in the MSc programme",
     "Drought indices (SPI / SPEI) on local station records",
     "Statistical downscaling of daily temperature to 30-minute curves",
@@ -62,7 +63,7 @@ export const en: SiteContent = {
     {
       degree: "MSc in Meteorology",
       institution: "Universitat de Barcelona (UB)",
-      period: "2025 — present",
+      period: "2026 — present",
       status: "in-progress",
       focus: ["Atmospheric dynamics", "Synoptic meteorology", "Numerical weather prediction", "Atmospheric thermodynamics", "Satellite meteorology & remote sensing", "Climate science"],
     },
@@ -73,6 +74,20 @@ export const en: SiteContent = {
       status: "completed",
       focus: ["Classical & modern physics", "Mathematical modelling", "Numerical methods", "Statistical analysis", "Scientific programming", "Data processing & visualisation"],
       note: "Bachelor's thesis carried out at ICE-CSIC (Institute of Space Sciences).",
+    },
+    {
+      degree: "Internship",
+      institution: "Observatori Astronòmic de Sabadell",
+      period: "July 2024",
+      status: "completed",
+      focus: ["Image cleaning", "Catalogue queries", "Exoplanet light-curve analysis"],
+    },
+    {
+      degree: "Mathematics & physics teacher",
+      institution: "Pitàgores Rubí (2019–2021) · Egara Terrassa (2021–2024)",
+      period: "2019 — 2024",
+      status: "completed",
+      focus: ["Mathematics", "Physics", "Secondary (ESO)", "Upper secondary (Batxillerat)", "University entrance exams (PAU)", "First-year university courses"],
     },
     {
       degree: "IBM Data Science Professional Certificate",
@@ -154,7 +169,9 @@ export const en: SiteContent = {
       kicker: "Featured · Climate data analysis",
       summary:
         "Long-term analysis of three Meteocat stations (1996–2026): data collection, quality control, trend detection with Mann-Kendall and Sen's slope, drought indices, and a machine-learning model that reconstructs 30-minute temperature curves from daily values.",
-      year: "2025 — 2026",
+      // Start date confirmed by David (2026-11-30), matches the CV.
+      // ca/es override this in their projects[0].year: keep the three in sync.
+      year: "May 2026 — present",
       tags: ["Python", "Pandas", "SciPy", "scikit-learn", "Dash"],
       featured: true,
       repo: "https://github.com/DavidDDRC99/VO-evolution",
@@ -182,6 +199,7 @@ export const en: SiteContent = {
       year: "2025",
       tags: ["Astropy", "FITS", "GALFIT", "NumPy", "Pandas", "Matplotlib"],
       kind: "standard",
+      supervisor: "Mar Mezcua",
       context: [
         "Red nuggets are compact, massive, quiescent galaxies. Because they are so small on the sky, their measured sizes are sensitive to how the light profile is modelled, and that directly affects any conclusion drawn from them.",
         "My Bachelor's thesis, carried out at the Institute of Space Sciences (ICE-CSIC), focused on getting more reliable radii for a sample of these galaxies using data from the first DESI data release (DR1).",
@@ -199,6 +217,16 @@ export const en: SiteContent = {
           ],
         },
         {
+          title: "The sample in numbers",
+          body: [],
+          bullets: [
+            "Input catalogues of up to ~17 million objects (DESI EDR/DR1).",
+            "209,170 good GALFIT fits.",
+            "22,520 compact galaxies (R < 2 kpc).",
+            "An initial representative sample of 130 galaxies, 88 of them with a valid single-Sérsic fit.",
+          ],
+        },
+        {
           title: "Tractor vs GALFIT",
           body: [
             "In the analysed sample, Tractor radii were generally about 1.5–2 times larger than the radii obtained with GALFIT. For objects this compact, a systematic difference of that size is large enough to change which galaxies would be classified as red nuggets at all.",
@@ -212,7 +240,10 @@ export const en: SiteContent = {
         },
       ],
       stack: ["Python", "Astropy", "NumPy", "Pandas", "Matplotlib", "GALFIT", "FITS"],
-      outcome: [{ label: "Tractor / GALFIT radius", value: "≈ 1.5–2×", note: "Typical ratio in the analysed sample" }],
+      outcome: [
+        { label: "Compact galaxies", value: "22,520", note: "R < 2 kpc" },
+        { label: "Tractor / GALFIT radius", value: "≈ 1.5–2×", note: "Typical ratio in the analysed sample" },
+      ],
     },
   },
 

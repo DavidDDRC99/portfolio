@@ -72,7 +72,6 @@ export function Nav({ labels }: { labels: Dict["nav"] }) {
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
         <Link href={lp(locale, "/")} className="group flex items-baseline gap-1" aria-label={labels.homeAria}>
           <span className="text-[17px] font-bold tracking-[-0.03em] text-fog-50">David Domínguez</span>
-          <span className="text-[11px] font-semibold text-signal">®</span>
         </Link>
 
         <div className="hidden items-center gap-3 md:flex">

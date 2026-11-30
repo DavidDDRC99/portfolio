@@ -49,6 +49,7 @@ export type ProjectSummary = {
 };
 
 export type ProjectDetail = ProjectSummary & {
+  supervisor?: string;
   context: string[];
   sections: { title: string; body: string[]; bullets?: string[] }[];
   stack: string[];

@@ -46,6 +46,7 @@ export const ca: SiteContent = {
   ],
 
   exploring: [
+    "TFM (en curs): dispersió de contaminants a la vall central d'Andorra amb el model gaussià R-LINE, emissions de trànsit i inversions tèrmiques persistents",
     "Dinàmica atmosfèrica i NWP al màster",
     "Índexs de sequera (SPI / SPEI) amb sèries d'estacions locals",
     "Downscaling estadístic de la temperatura diària a corbes de 30 minuts",
@@ -56,7 +57,7 @@ export const ca: SiteContent = {
     {
       degree: "Màster en Meteorologia",
       institution: "Universitat de Barcelona (UB)",
-      period: "2025 — actualitat",
+      period: "2026 — actualitat",
       status: "in-progress",
       focus: ["Dinàmica atmosfèrica", "Meteorologia sinòptica", "Predicció numèrica del temps", "Termodinàmica atmosfèrica", "Meteorologia per satèl·lit i teledetecció", "Ciència del clima"],
     },
@@ -67,6 +68,20 @@ export const ca: SiteContent = {
       status: "completed",
       focus: ["Física clàssica i moderna", "Modelització matemàtica", "Mètodes numèrics", "Anàlisi estadística", "Programació científica", "Processament i visualització de dades"],
       note: "Treball de Fi de Grau realitzat a l'ICE-CSIC (Institut de Ciències de l'Espai).",
+    },
+    {
+      degree: "Pràctiques",
+      institution: "Observatori Astronòmic de Sabadell",
+      period: "Juliol de 2024",
+      status: "completed",
+      focus: ["Neteja d'imatges", "Consultes a catàlegs", "Anàlisi de corbes de llum d'exoplanetes"],
+    },
+    {
+      degree: "Professor de matemàtiques i física",
+      institution: "Pitàgores Rubí (2019–2021) · Egara Terrassa (2021–2024)",
+      period: "2019 — 2024",
+      status: "completed",
+      focus: ["Matemàtiques", "Física", "ESO", "Batxillerat", "PAU", "Primers cursos universitaris"],
     },
     {
       degree: "IBM Data Science Professional Certificate",
@@ -144,6 +159,7 @@ export const ca: SiteContent = {
   projects: [
     {
       ...en.projects[0],
+      year: "Maig de 2026 — actualitat", // confirmat (vegeu en/index.ts)
       title: "Tres dècades de temps al Vallès Occidental",
       kicker: "Destacat · Anàlisi de dades climàtiques",
       summary:
@@ -178,6 +194,16 @@ export const ca: SiteContent = {
           ],
         },
         {
+          title: "La mostra en xifres",
+          body: [],
+          bullets: [
+            "Catàlegs d'entrada de fins a ~17 milions d'objectes (DESI EDR/DR1).",
+            "209.170 ajustos de GALFIT bons.",
+            "22.520 galàxies compactes (R < 2 kpc).",
+            "Una mostra representativa inicial de 130 galàxies, 88 de les quals amb un ajust single-Sérsic vàlid.",
+          ],
+        },
+        {
           title: "Tractor vs GALFIT",
           body: [
             "A la mostra analitzada, els radis de Tractor eren en general entre 1,5 i 2 vegades més grans que els obtinguts amb GALFIT. Per a objectes tan compactes, una diferència sistemàtica d'aquesta mida és prou gran per canviar quines galàxies es classificarien com a red nuggets.",
@@ -190,7 +216,10 @@ export const ca: SiteContent = {
           ],
         },
       ],
-      outcome: [{ label: "Radi Tractor / GALFIT", value: "≈ 1,5–2×", note: "Ràtio típica a la mostra analitzada" }],
+      outcome: [
+        { label: "Galàxies compactes", value: "22.520", note: "R < 2 kpc" },
+        { label: "Radi Tractor / GALFIT", value: "≈ 1,5–2×", note: "Ràtio típica a la mostra analitzada" },
+      ],
     },
   },
 

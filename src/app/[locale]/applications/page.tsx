@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getContent, getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { Container, Tag, Placeholder, PageTitle } from "@/components/ui/Container";
+import { Container, Tag, PageTitle } from "@/components/ui/Container";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -33,7 +33,6 @@ export default async function ApplicationsPage({ params }: Props) {
                   <h2 className="mt-3 text-3xl font-bold leading-[1.02] tracking-[-0.04em] text-fog-50 transition-colors group-hover:text-signal sm:text-[44px]">{a.title}</h2>
                   <p className="mt-4 max-w-2xl text-fog-300">{a.summary}</p>
                   <div className="mt-5 flex flex-wrap gap-2">{a.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
-                  {a.pendingVerification && <div className="mt-4"><Placeholder>{t.pending}</Placeholder></div>}
                 </div>
                 <div className="flex items-start justify-between gap-4 md:flex-col md:items-end">
                   <span className="flex items-center gap-2 rounded-full bg-rain/10 px-3 py-1 font-mono text-[11px] text-rain"><span className="h-1.5 w-1.5 rounded-full bg-rain" aria-hidden />{a.status}</span>

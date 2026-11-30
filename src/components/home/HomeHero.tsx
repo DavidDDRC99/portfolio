@@ -17,7 +17,8 @@ export type HubLabels = {
 /**
  * Landing hub: a compact cobalt panel with who I am in one line, followed by
  * four large tiles that take the visitor straight to the main sections
- * (private lessons, the VO-evolution project, applications, about/contact).
+ * (the VO-evolution project, applications, about/contact, private lessons).
+ * Private lessons sit last while that page is still "coming soon".
  */
 export function HomeHero({
   name,
@@ -65,21 +66,13 @@ export function HomeHero({
           {/* Hub */}
           <nav aria-label={labels.navLabel} className="mt-6 sm:mt-8">
             <ul className="grid grid-cols-2 gap-2 sm:gap-3">
-              <Tile n="01" href={links.classes} copy={labels.classes} badge={labels.classes.badge}>
-                <div className="flex flex-wrap gap-1.5" aria-hidden>
-                  {["∫", "∑", "√", "π", "Δ", "λ"].map((s) => (
-                    <span key={s} className="grid h-9 w-9 place-items-center rounded-lg bg-ink-900 font-mono text-[15px] text-fog-300">{s}</span>
-                  ))}
-                </div>
-              </Tile>
-
-              <Tile n="02" href={links.vo} copy={labels.vo}>
+              <Tile n="01" href={links.vo} copy={labels.vo}>
                 <div className="hidden rounded-xl bg-ink-900 px-3 pt-2 sm:block">
                   <TrendSparkline annual={featured.annual} trend={featured.trend} color="var(--color-signal)" height={90} label={featured.title} />
                 </div>
               </Tile>
 
-              <Tile n="03" href={links.apps} copy={labels.apps}>
+              <Tile n="02" href={links.apps} copy={labels.apps}>
                 <ul className="flex flex-wrap gap-1.5">
                   {apps.map((a) => (
                     <li key={a} className="rounded-full border border-ink-600 px-3 py-1 text-[12px] text-fog-300">{a}</li>
@@ -87,7 +80,7 @@ export function HomeHero({
                 </ul>
               </Tile>
 
-              <Tile n="04" href={links.info} copy={labels.info}>
+              <Tile n="03" href={links.info} copy={labels.info}>
                 <ul className="relative z-10 flex flex-wrap gap-1.5">
                   {contactLinks.map((l) => (
                     <li key={l.label}>
@@ -102,6 +95,14 @@ export function HomeHero({
                     </li>
                   ))}
                 </ul>
+              </Tile>
+
+              <Tile n="04" href={links.classes} copy={labels.classes} badge={labels.classes.badge}>
+                <div className="flex flex-wrap gap-1.5" aria-hidden>
+                  {["∫", "∑", "√", "π", "Δ", "λ"].map((s) => (
+                    <span key={s} className="grid h-9 w-9 place-items-center rounded-lg bg-ink-900 font-mono text-[15px] text-fog-300">{s}</span>
+                  ))}
+                </div>
               </Tile>
             </ul>
           </nav>
