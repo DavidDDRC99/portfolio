@@ -56,7 +56,6 @@ export default async function Home({ params }: Props) {
           info: lp(locale, "/about/"),
         }}
         featured={{ title: `Sabadell Nord, ${tr.first_year}–${tr.last_year}`, annual: tAvg.annual, trend: tr }}
-        apps={c.applications.map((a) => a.title)}
         contact={c.contact}
       />
 

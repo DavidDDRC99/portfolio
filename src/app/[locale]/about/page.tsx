@@ -82,7 +82,7 @@ export default async function AboutPage({ params }: Props) {
         </SectionHeader>
         <div className="grid gap-3 sm:grid-cols-2">
           {c.skills.map((g) => (
-            <div key={g.id} className="rounded-2xl bg-ink-850 p-6 sm:p-8" data-reveal>
+            <div key={g.id} className={`rounded-2xl bg-ink-850 p-6 sm:p-8 ${c.skills.length % 2 === 1 && g === c.skills[c.skills.length - 1] ? "sm:col-span-2" : ""}`} data-reveal>
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-lg text-fog-50">{g.title}</h3>
                 <span className="font-mono text-[11px] text-fog-500">{String(g.items.length).padStart(2, "0")}</span>

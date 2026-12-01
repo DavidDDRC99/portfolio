@@ -11,7 +11,7 @@ import type { Dict } from "@/i18n/en";
 type NodeId = "devices" | "tailscale" | "server" | "nvme" | "hdd" | "jellyfin" | "navidrome" | "files";
 
 const NODES: Record<NodeId, { x: number; y: number; w: number; h: number; tone?: "signal" | "warm" | "rain" }> = {
-  devices: { x: 20, y: 150, w: 150, h: 92 },
+  devices: { x: 12, y: 150, w: 178, h: 92 },
   tailscale: { x: 230, y: 150, w: 150, h: 92, tone: "signal" },
   server: { x: 440, y: 120, w: 190, h: 152 },
   nvme: { x: 440, y: 316, w: 190, h: 60 },
@@ -108,7 +108,12 @@ export function ArchitectureDiagram({ labels: L }: { labels: Dict["charts"]["dia
                 <rect x={n.x} y={n.y} width={n.w} height={n.h} rx={12} fill="var(--color-ink-850)" stroke={on ? "var(--color-fog-50)" : "var(--color-ink-500)"} strokeWidth={on ? 1.5 : 1} />
                 <rect x={n.x + 10} y={n.y + 12} width={3} height={n.h - 24} rx={1.5} fill={accent} />
                 <text x={n.x + 22} y={n.y + 28} fontSize="13.5" fill="var(--color-fog-50)" fontFamily="var(--font-sans)">{txt(id).title}</text>
-                <text x={n.x + 22} y={n.y + 46} fontSize="10" fill="var(--color-fog-400)" fontFamily="var(--font-mono)">{txt(id).sub}</text>
+                {/* Subtitles may contain "\n" so long labels wrap inside narrow nodes. */}
+                <text x={n.x + 22} y={n.y + 46} fontSize="10" fill="var(--color-fog-400)" fontFamily="var(--font-mono)">
+                  {txt(id).sub.split("\n").map((line, i) => (
+                    <tspan key={i} x={n.x + 22} dy={i === 0 ? 0 : 14}>{line}</tspan>
+                  ))}
+                </text>
                 {id === "server" && (
                   <g fontFamily="var(--font-mono)" fontSize="10" fill="var(--color-fog-300)">
                     <text x={n.x + 22} y={n.y + 76}>CPU  Ryzen 7 3700U · 4C/8T</text>

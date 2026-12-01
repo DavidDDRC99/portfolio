@@ -8,7 +8,6 @@ export const ca: Dict = {
   },
   nav: { home: "Inici", lessons: "Classes", about: "Sobre mi", projects: "Projectes", applications: "Aplicacions", contact: "Contacte", menu: "Menú", close: "Tanca", skip: "Ves al contingut", language: "Idioma", homeAria: "David Domínguez Ruiz, inici" },
   footer: {
-    builtWith: "Fet amb Next.js i TypeScript. Els gràfics es dibuixen a partir de dades reals d'estacions processades amb Python.",
     sections: "Seccions",
     elsewhere: "Altres llocs",
     data: "Dades d'estacions: Servei Meteorològic de Catalunya (Meteocat)",
@@ -22,8 +21,6 @@ export const ca: Dict = {
     allApplications: "← Totes les aplicacions",
     supervisor: "Supervisora",
     stack: "Tecnologies",
-    next: "Properament",
-    moreSoon: "Aquí s'aniran afegint més projectes a mesura que els documenti.",
   },
   home: {
     hub: {
@@ -57,11 +54,11 @@ export const ca: Dict = {
     workTitle: "Recerca, aplicacions",
     workMuted: "i infraestructura",
     approachKicker: "Com treballo",
-    approachTitle: "Primer les preguntes,",
-    approachMuted: "després les eines",
+    approachTitle: "Curiositat",
+    approachMuted: "i treball en equip",
     exploringKicker: "Ara mateix exploro",
     ctaTitle: "Parlem",
-    ctaBody: "Obert a feines i col·laboracions en meteorologia, dades climàtiques, observació de la Terra i energies renovables.",
+    ctaBody: "Obert a feines i col·laboracions en meteorologia, ciència i enginyeria de dades, observació de la Terra i energies renovables.",
     ctaButton: "Contacte",
   },
   about: {
@@ -134,7 +131,7 @@ export const ca: Dict = {
     practical: [
       ["Modalitat", "Presencial, a casa de l'alumne o a prop."],
       ["Zona", "Sabadell, Badia del Vallès, Polinyà i Sant Quirze del Vallès."],
-      ["Tarifa", "15 € l'hora. La primera classe és gratuïta, per conèixer-nos i veure què necessites."],
+      ["Tarifa", "15 € l'hora. La primera classe és gratuïta, per conèixer-nos, veure què necessites i que comprovis si t'agrada la meva manera de treballar."],
       ["Idiomes", "Català, castellà o anglès."],
     ],
     profileKicker: "També a tusclasesparticulares",
@@ -339,14 +336,14 @@ export const ca: Dict = {
       zone: "XARXA PRIVADA TAILSCALE · XIFRADA",
       services: "SERVEIS",
       nodes: {
-        devices: ["Dispositius personals", "portàtil · mòbil · tauleta · PC", "Tots els dispositius s'uneixen a la mateixa xarxa privada. Res del servidor queda exposat a internet."],
-        tailscale: ["Tailscale", "VPN en malla WireGuard", "Connexions xifrades punt a punt entre els meus dispositius i el servidor, des de casa o des de qualsevol lloc, sense obrir ports al router."],
+        devices: ["Dispositius personals", "portàtil · mòbil\ntauleta · PC", "Tots els dispositius s'uneixen a la mateixa xarxa privada. Res del servidor queda exposat a internet."],
+        tailscale: ["Tailscale", "VPN en malla\nWireGuard", "Una VPN en malla WireGuard connecta cada dispositiu directament amb els altres, sense fer passar tot el trànsit per un servidor central, i xifra cada connexió amb el protocol WireGuard. Així accedeixo al servidor des de casa o des de qualsevol lloc, sense obrir ports al router."],
         server: ["Servidor Debian 13", "Huawei MateBook D 15 (2020)", "AMD Ryzen 7 3700U (4C/8T), Radeon Vega 10, 8 GB de RAM. Un portàtil del 2020 reconvertit en una màquina sempre encesa i de baix consum."],
         nvme: ["SSD NVMe de 512 GB", "sistema + serveis", "El sistema operatiu, la configuració dels serveis i les dades de les aplicacions són al SSD intern."],
         hdd: ["Disc extern de 4 TB", "Toshiba Canvio Basics", "Emmagatzematge principal per a la biblioteca multimèdia, fotos, vídeos i documents."],
         jellyfin: ["Jellyfin", "pel·lícules i sèries", "Servidor multimèdia per a les pel·lícules i sèries guardades al disc extern."],
         navidrome: ["Navidrome", "música en streaming", "Servidor de música amb API compatible amb Subsonic, perquè s'hi puguin connectar clients mòbils com Substreamer."],
-        files: ["Fitxers personals", "fotos · vídeos · documents", "Un sol lloc per als fitxers personals en comptes de tenir-los repartits entre dispositius."],
+        files: ["Fitxers personals", "fotos · vídeos\ndocuments", "Un sol lloc per als fitxers personals en comptes de tenir-los repartits entre dispositius."],
       },
     },
   },

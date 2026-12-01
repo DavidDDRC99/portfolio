@@ -38,7 +38,7 @@ export default async function ProjectsPage({ params }: Props) {
           <span className="relative mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm font-medium text-fog-50 transition-transform group-hover:-translate-y-0.5">{t.openInteractive}</span>
         </Link>
 
-        <ul className="mt-3 grid gap-3 md:grid-cols-2">
+        <ul className={`mt-3 grid gap-3 ${rest.length > 1 ? "md:grid-cols-2" : ""}`}>
           {rest.map((p) => (
             <li key={p.slug} data-reveal>
               <Link href={lp(locale, `/projects/${p.slug}/`)} className="group flex h-full flex-col rounded-[28px] bg-ink-850 p-6 transition-shadow hover:shadow-[0_20px_60px_-30px_rgba(35,64,255,0.6)] sm:p-8">
@@ -52,10 +52,6 @@ export default async function ProjectsPage({ params }: Props) {
               </Link>
             </li>
           ))}
-          <li className="flex min-h-[200px] flex-col justify-center rounded-[28px] border border-dashed border-ink-500 p-6 text-fog-500 sm:p-8" data-reveal>
-            <p className="label">{d.common.next}</p>
-            <p className="mt-3 text-sm">{d.common.moreSoon}</p>
-          </li>
         </ul>
       </Container>
     </>

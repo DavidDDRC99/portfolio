@@ -7,6 +7,7 @@ export function TrendSparkline({
   annual,
   trend,
   color = "var(--color-warm)",
+  width = 640,
   height = 160,
   unit = "°C",
   label,
@@ -14,11 +15,12 @@ export function TrendSparkline({
   annual: [number, number | null][];
   trend: Trend;
   color?: string;
+  width?: number;
   height?: number;
   unit?: string;
   label: string;
 }) {
-  const W = 640;
+  const W = width;
   const H = height;
   const m = { t: 12, r: 44, b: 22, l: 8 };
   const pts = annual.filter((d): d is [number, number] => d[1] !== null);

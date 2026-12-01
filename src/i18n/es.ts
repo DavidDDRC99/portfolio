@@ -8,7 +8,6 @@ export const es: Dict = {
   },
   nav: { home: "Inicio", lessons: "Clases", about: "Sobre mí", projects: "Proyectos", applications: "Aplicaciones", contact: "Contacto", menu: "Menú", close: "Cerrar", skip: "Ir al contenido", language: "Idioma", homeAria: "David Domínguez Ruiz, inicio" },
   footer: {
-    builtWith: "Hecho con Next.js y TypeScript. Los gráficos se dibujan a partir de datos reales de estaciones procesados con Python.",
     sections: "Secciones",
     elsewhere: "En otros sitios",
     data: "Datos de estaciones: Servei Meteorològic de Catalunya (Meteocat)",
@@ -22,8 +21,6 @@ export const es: Dict = {
     allApplications: "← Todas las aplicaciones",
     supervisor: "Supervisora",
     stack: "Tecnologías",
-    next: "Próximamente",
-    moreSoon: "Aquí se irán añadiendo más proyectos a medida que los documente.",
   },
   home: {
     hub: {
@@ -57,11 +54,11 @@ export const es: Dict = {
     workTitle: "Investigación, aplicaciones",
     workMuted: "e infraestructura",
     approachKicker: "Cómo trabajo",
-    approachTitle: "Primero las preguntas,",
-    approachMuted: "después las herramientas",
+    approachTitle: "Curiosidad",
+    approachMuted: "y trabajo en equipo",
     exploringKicker: "Ahora mismo exploro",
     ctaTitle: "Hablemos",
-    ctaBody: "Abierto a trabajos y colaboraciones en meteorología, datos climáticos, observación de la Tierra y energías renovables.",
+    ctaBody: "Abierto a trabajos y colaboraciones en meteorología, ciencia e ingeniería de datos, observación de la Tierra y energías renovables.",
     ctaButton: "Contacto",
   },
   about: {
@@ -134,7 +131,7 @@ export const es: Dict = {
     practical: [
       ["Modalidad", "Presencial, en casa del alumno o cerca."],
       ["Zona", "Sabadell, Badia del Vallès, Polinyà y Sant Quirze del Vallès."],
-      ["Tarifa", "15 € la hora. La primera clase es gratis, para conocernos y ver qué necesitas."],
+      ["Tarifa", "15 € la hora. La primera clase es gratis, para conocernos, ver qué necesitas y que compruebes si te gusta mi forma de trabajar."],
       ["Idiomas", "Catalán, castellano o inglés."],
     ],
     profileKicker: "También en tusclasesparticulares",
@@ -339,14 +336,14 @@ export const es: Dict = {
       zone: "RED PRIVADA TAILSCALE · CIFRADA",
       services: "SERVICIOS",
       nodes: {
-        devices: ["Dispositivos personales", "portátil · móvil · tableta · PC", "Todos los dispositivos se unen a la misma red privada. Nada del servidor queda expuesto a internet."],
-        tailscale: ["Tailscale", "VPN en malla WireGuard", "Conexiones cifradas punto a punto entre mis dispositivos y el servidor, desde casa o desde cualquier sitio, sin abrir puertos en el router."],
+        devices: ["Dispositivos personales", "portátil · móvil\ntableta · PC", "Todos los dispositivos se unen a la misma red privada. Nada del servidor queda expuesto a internet."],
+        tailscale: ["Tailscale", "VPN en malla\nWireGuard", "Una VPN en malla WireGuard conecta cada dispositivo directamente con los demás, sin hacer pasar todo el tráfico por un servidor central, y cifra cada conexión con el protocolo WireGuard. Así accedo al servidor desde casa o desde cualquier sitio, sin abrir puertos en el router."],
         server: ["Servidor Debian 13", "Huawei MateBook D 15 (2020)", "AMD Ryzen 7 3700U (4C/8T), Radeon Vega 10, 8 GB de RAM. Un portátil de 2020 reconvertido en una máquina siempre encendida y de bajo consumo."],
         nvme: ["SSD NVMe de 512 GB", "sistema + servicios", "El sistema operativo, la configuración de los servicios y los datos de las aplicaciones están en el SSD interno."],
         hdd: ["Disco externo de 4 TB", "Toshiba Canvio Basics", "Almacenamiento principal para la biblioteca multimedia, fotos, vídeos y documentos."],
         jellyfin: ["Jellyfin", "películas y series", "Servidor multimedia para las películas y series guardadas en el disco externo."],
         navidrome: ["Navidrome", "música en streaming", "Servidor de música con API compatible con Subsonic, para que se puedan conectar clientes móviles como Substreamer."],
-        files: ["Archivos personales", "fotos · vídeos · documentos", "Un solo sitio para los archivos personales en lugar de tenerlos repartidos entre dispositivos."],
+        files: ["Archivos personales", "fotos · vídeos\ndocumentos", "Un solo sitio para los archivos personales en lugar de tenerlos repartidos entre dispositivos."],
       },
     },
   },

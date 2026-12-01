@@ -8,8 +8,9 @@ export const es: SiteContent = {
     role: "Físico · Estudiante del Máster en Meteorología",
     intro: [
       "Me gradué en Física en la Universitat Autònoma de Barcelona y ahora curso el Máster en Meteorología en la Universitat de Barcelona.",
-      "Casi todo lo que hago está entre el razonamiento físico y el código: tomar un conjunto de datos real, limpiarlo hasta que sea fiable, analizarlo con rigor y explicar de forma clara qué dice y qué no dice.",
+      "Me interesa entender el mundo que nos rodea para poder predecirlo mejor: cómo los modelos meteorológicos representan la atmósfera, y cómo encontrar nuevas formas de observar el planeta que permitan análisis y predicciones más precisos.",
       "Fuera de las clases construyo cosas para mí: desde un análisis climático a largo plazo del Vallès Occidental hasta una aplicación para seguir mi entrenamiento y un servidor Linux que funciona en casa.",
+      "También hago deporte de todo tipo: empecé con el tenis, después pasé por la gimnasia y el voleibol, y ahora lo combino todo con gimnasio y calistenia. Hacer deporte me parece básico para la salud, tanto física como mental.",
     ],
     location: "Área de Barcelona, Cataluña",
     portrait: en.profile.portrait,
@@ -39,17 +40,17 @@ export const es: SiteContent = {
 
   principles: [
     { title: "Primero, la curiosidad", body: "La mayoría de proyectos empiezan con una pregunta que quería responder, no con una herramienta que quería usar." },
-    { title: "Sistemas reales, datos reales", body: "Prefiero observaciones imperfectas, con huecos y cambios de sensor, a problemas de juguete limpios." },
-    { title: "Construirlo para entenderlo", body: "De un dashboard a un servidor en casa: aprendo un sistema montándolo y manteniéndolo en marcha." },
-    { title: "Contar lo que dicen los datos", body: "Una tendencia no significativa también es un resultado. Intento no leer los números más allá de lo que permiten." },
+    { title: "Trabajar en equipo", body: "Las mejores ideas salen de poner en común puntos de vista distintos. Me gusta colaborar, escuchar y que se cuestione mi trabajo: los resultados salen más sólidos y más críticos." },
+    { title: "El buen ambiente también suma", body: "Un equipo donde todos se sienten cómodos para preguntar y opinar trabaja mejor y aprende más rápido. Intento contribuir con respeto, buen humor y ganas de echar una mano." },
+    { title: "Saber relacionarse", body: "Explicar bien lo que haces y entender lo que necesitan los demás es tan importante como la parte técnica. Los años dando clases me han enseñado a adaptarme a cada persona." },
   ],
 
   exploring: [
-    "TFM (en curso): dispersión de contaminantes en el valle central de Andorra con el modelo gaussiano R-LINE, emisiones de tráfico e inversiones térmicas persistentes",
+    "Compaginar el TFM del máster con unas prácticas, para llevar lo que aprendo a un entorno real",
+    "Trabajo en el mundo de los datos: data science, data engineering y analítica",
+    "IA aplicada a la ingeniería: sigo de cerca las novedades (agentes, asistentes de programación, LLMs) y las incorporo a mi flujo de trabajo para construir más rápido y mejor",
+    "Observación meteorológica: nuevas formas de obtener datos de la atmósfera, desde las estaciones automáticas hasta los satélites",
     "Dinámica atmosférica y NWP en el máster",
-    "Índices de sequía (SPI / SPEI) con series de estaciones locales",
-    "Downscaling estadístico de la temperatura diaria a curvas de 30 minutos",
-    "Autoalojamiento: almacenamiento, servicios multimedia y acceso remoto seguro",
   ],
 
   education: [
@@ -151,6 +152,17 @@ export const es: SiteContent = {
         { name: "Servicios autoalojados" },
         { name: "Gestión de almacenamiento" },
         { name: "Desarrollo web" },
+      ],
+    },
+    {
+      id: "ai",
+      title: "La IA como herramienta de trabajo",
+      description: "Uso la IA para ser más productivo y llegar más lejos, sin renunciar al rigor ni al pensamiento crítico: todo lo que genera lo reviso, lo contrasto y lo entiendo antes de darlo por bueno.",
+      items: [
+        { name: "Asistentes de programación con IA (Claude Code)", evidence: "Esta web" },
+        { name: "Modelos de lenguaje (ChatGPT, Claude)" },
+        { name: "Prototipado y automatización de tareas" },
+        { name: "Revisión y validación crítica de los resultados" },
       ],
     },
   ],

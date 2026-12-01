@@ -30,8 +30,6 @@ export const glossary: Record<Locale, GlossaryEntry[]> = {
     { id: "autocorrelation", match: ["serial autocorrelation", "autocorrelation"], title: "Autocorrelation", body: "When one year's value tends to resemble the previous year's. If a test ignores it, a trend can look more significant than it really is." },
     { id: "nwp", match: ["NWP"], title: "NWP", body: "Numerical Weather Prediction: producing forecasts by solving the equations that govern the atmosphere on a computer." },
     { id: "downscaling", match: ["Statistical downscaling", "statistical downscaling"], title: "Statistical downscaling", body: "Going from coarse to finer resolution using statistics or machine learning. Here: reconstructing a 30-minute temperature curve from a day's summary values." },
-    { id: "r-line", match: ["R-LINE"], title: "R-LINE", body: "A Gaussian dispersion model from the US EPA designed for line sources such as roads. It estimates how traffic pollutants spread around them." },
-    { id: "inversion", match: ["thermal inversions"], title: "Thermal inversion", body: "A layer where temperature increases with height instead of decreasing. It acts like a lid that traps pollution close to the ground, especially in valleys." },
     { id: "valles", match: ["Vallès Occidental"], title: "Vallès Occidental", body: "A county (comarca) in Catalonia, north-west of Barcelona, with Sabadell and Terrassa as its main towns." },
     { id: "ice-csic", match: ["ICE-CSIC"], title: "ICE-CSIC", body: "Institute of Space Sciences, a research centre of the Spanish National Research Council (CSIC) on the UAB campus, working on astrophysics and space science.", href: "https://www.ice.csic.es" },
     { id: "desi", match: ["DESI EDR/DR1", "DESI DR1", "DESI"], title: "DESI", body: "The Dark Energy Spectroscopic Instrument, a survey measuring spectra of tens of millions of galaxies to map the expansion of the Universe. DR1 is its first public data release." },
@@ -43,6 +41,7 @@ export const glossary: Record<Locale, GlossaryEntry[]> = {
     { id: "jellyfin", match: ["Jellyfin"], title: "Jellyfin", body: "A free, self-hosted media server: it organises films and series and streams them to any device." },
     { id: "navidrome", match: ["Navidrome"], title: "Navidrome", body: "A free, self-hosted music server for listening to your own collection from a phone or browser." },
     { id: "tailscale", match: ["Tailscale"], title: "Tailscale", body: "A private, encrypted network (VPN) between your own devices. It lets you reach a home server from outside without opening ports to the internet." },
+    { id: "wireguard", match: ["WireGuard"], title: "WireGuard", body: "A modern, lightweight VPN protocol that encrypts traffic between devices. In a mesh VPN such as Tailscale, every device connects directly to the others through its own encrypted tunnel, instead of sending everything through a central server." },
   ],
 
   ca: [
@@ -58,8 +57,6 @@ export const glossary: Record<Locale, GlossaryEntry[]> = {
     { id: "autocorrelation", match: ["autocorrelació"], title: "Autocorrelació", body: "Quan el valor d'un any tendeix a assemblar-se al de l'any anterior. Si un test no ho té en compte, una tendència pot semblar més significativa del que és." },
     { id: "nwp", match: ["NWP"], title: "NWP", body: "Numerical Weather Prediction, predicció numèrica del temps: fer previsions resolent amb ordinador les equacions que governen l'atmosfera." },
     { id: "downscaling", match: ["Downscaling estadístic", "downscaling estadístic"], title: "Downscaling estadístic", body: "Passar d'una resolució grossa a una de més fina amb estadística o aprenentatge automàtic. Aquí: reconstruir la corba de temperatura cada 30 minuts a partir dels valors resum d'un dia." },
-    { id: "r-line", match: ["R-LINE"], title: "R-LINE", body: "Un model gaussià de dispersió de l'EPA dels Estats Units pensat per a fonts lineals com les carreteres. Estima com es dispersen els contaminants del trànsit." },
-    { id: "inversion", match: ["inversions tèrmiques"], title: "Inversió tèrmica", body: "Una capa on la temperatura augmenta amb l'altura en lloc de disminuir. Fa de tapa i reté la contaminació a prop del terra, sobretot a les valls." },
     { id: "valles", match: ["Vallès Occidental"], title: "Vallès Occidental", body: "Comarca de Catalunya al nord-oest de Barcelona, amb Sabadell i Terrassa com a ciutats principals." },
     { id: "ice-csic", match: ["ICE-CSIC"], title: "ICE-CSIC", body: "L'Institut de Ciències de l'Espai, un centre de recerca del CSIC al campus de la UAB dedicat a l'astrofísica i les ciències de l'espai.", href: "https://www.ice.csic.es" },
     { id: "desi", match: ["DESI EDR/DR1", "DESI DR1", "DESI"], title: "DESI", body: "El Dark Energy Spectroscopic Instrument, un cens que mesura l'espectre de desenes de milions de galàxies per cartografiar l'expansió de l'Univers. DR1 és la seva primera publicació pública de dades." },
@@ -71,6 +68,7 @@ export const glossary: Record<Locale, GlossaryEntry[]> = {
     { id: "jellyfin", match: ["Jellyfin"], title: "Jellyfin", body: "Un servidor multimèdia lliure i autoallotjat: organitza pel·lícules i sèries i les reprodueix a qualsevol dispositiu." },
     { id: "navidrome", match: ["Navidrome"], title: "Navidrome", body: "Un servidor de música lliure i autoallotjat per escoltar la teva pròpia col·lecció des del mòbil o el navegador." },
     { id: "tailscale", match: ["Tailscale"], title: "Tailscale", body: "Una xarxa privada i xifrada (VPN) entre els teus dispositius. Permet entrar al servidor de casa des de fora sense obrir ports a internet." },
+    { id: "wireguard", match: ["WireGuard"], title: "WireGuard", body: "Un protocol de VPN modern i lleuger que xifra el trànsit entre dispositius. En una VPN en malla com Tailscale, cada dispositiu es connecta directament amb els altres pel seu propi túnel xifrat, en lloc de fer passar tot el trànsit per un servidor central." },
   ],
 
   es: [
@@ -86,8 +84,6 @@ export const glossary: Record<Locale, GlossaryEntry[]> = {
     { id: "autocorrelation", match: ["autocorrelación"], title: "Autocorrelación", body: "Cuando el valor de un año tiende a parecerse al del año anterior. Si un test no lo tiene en cuenta, una tendencia puede parecer más significativa de lo que es." },
     { id: "nwp", match: ["NWP"], title: "NWP", body: "Numerical Weather Prediction, predicción numérica del tiempo: hacer previsiones resolviendo por ordenador las ecuaciones que gobiernan la atmósfera." },
     { id: "downscaling", match: ["Downscaling estadístico", "downscaling estadístico"], title: "Downscaling estadístico", body: "Pasar de una resolución gruesa a una más fina con estadística o aprendizaje automático. Aquí: reconstruir la curva de temperatura cada 30 minutos a partir de los valores resumen de un día." },
-    { id: "r-line", match: ["R-LINE"], title: "R-LINE", body: "Un modelo gaussiano de dispersión de la EPA de Estados Unidos pensado para fuentes lineales como las carreteras. Estima cómo se dispersan los contaminantes del tráfico." },
-    { id: "inversion", match: ["inversiones térmicas"], title: "Inversión térmica", body: "Una capa donde la temperatura aumenta con la altura en lugar de disminuir. Actúa como una tapa que retiene la contaminación cerca del suelo, sobre todo en los valles." },
     { id: "valles", match: ["Vallès Occidental"], title: "Vallès Occidental", body: "Comarca de Cataluña al noroeste de Barcelona, con Sabadell y Terrassa como ciudades principales." },
     { id: "ice-csic", match: ["ICE-CSIC"], title: "ICE-CSIC", body: "El Instituto de Ciencias del Espacio, un centro de investigación del CSIC en el campus de la UAB dedicado a la astrofísica y las ciencias del espacio.", href: "https://www.ice.csic.es" },
     { id: "desi", match: ["DESI EDR/DR1", "DESI DR1", "DESI"], title: "DESI", body: "El Dark Energy Spectroscopic Instrument, un censo que mide el espectro de decenas de millones de galaxias para cartografiar la expansión del Universo. DR1 es su primera publicación pública de datos." },
@@ -99,5 +95,6 @@ export const glossary: Record<Locale, GlossaryEntry[]> = {
     { id: "jellyfin", match: ["Jellyfin"], title: "Jellyfin", body: "Un servidor multimedia libre y autoalojado: organiza películas y series y las reproduce en cualquier dispositivo." },
     { id: "navidrome", match: ["Navidrome"], title: "Navidrome", body: "Un servidor de música libre y autoalojado para escuchar tu propia colección desde el móvil o el navegador." },
     { id: "tailscale", match: ["Tailscale"], title: "Tailscale", body: "Una red privada y cifrada (VPN) entre tus dispositivos. Permite entrar al servidor de casa desde fuera sin abrir puertos a internet." },
+    { id: "wireguard", match: ["WireGuard"], title: "WireGuard", body: "Un protocolo de VPN moderno y ligero que cifra el tráfico entre dispositivos. En una VPN en malla como Tailscale, cada dispositivo se conecta directamente con los demás por su propio túnel cifrado, en lugar de hacer pasar todo el tráfico por un servidor central." },
   ],
 };

@@ -10,8 +10,9 @@ export const en: SiteContent = {
     role: "Physicist · MSc Meteorology student",
     intro: [
       "I graduated in Physics at the Universitat Autònoma de Barcelona and I'm now doing the Master's in Meteorology at the Universitat de Barcelona.",
-      "Most of what I do sits between physical reasoning and code: taking a real dataset, cleaning it until it can be trusted, analysing it carefully, and explaining clearly what it does and doesn't show.",
+      "What drives me is understanding the world around us well enough to predict it better: how weather models represent the atmosphere, and how to find new ways of observing the planet that lead to sharper analyses and forecasts.",
       "Outside coursework I build things for myself, from a long-term climate analysis of the Vallès Occidental to a training tracker and a Linux server that runs in my home.",
+      "I also do all kinds of sport: I started with tennis, then moved on to gymnastics and volleyball, and now I combine it all with the gym and calisthenics. I see regular exercise as essential for health, both physical and mental.",
     ],
     location: "Barcelona area, Catalonia",
     portrait: null, // TODO(David): add photo to public/images/portrait.png and set "/images/portrait.png"
@@ -45,17 +46,17 @@ export const en: SiteContent = {
 
   principles: [
     { title: "Curiosity first", body: "Most projects start with a question I wanted answered, not a tool I wanted to use." },
-    { title: "Real systems, real data", body: "I prefer messy observations with gaps and sensor changes over clean toy problems." },
-    { title: "Build it to understand it", body: "From a dashboard to a home server, I learn a system by setting it up and keeping it running." },
-    { title: "Report what the data supports", body: "A non-significant trend is a result too. I try not to over-read the numbers." },
+    { title: "Working as a team", body: "The best ideas come from bringing different points of view together. I like collaborating, listening and having my work questioned: the results end up more solid and more critical." },
+    { title: "A good atmosphere pays off", body: "A team where everyone feels comfortable asking questions and giving their opinion works better and learns faster. I try to add to that with respect, good humour and a willingness to help." },
+    { title: "Getting on with people", body: "Explaining your work clearly and understanding what others need matter as much as the technical side. Years of teaching have taught me to adapt to each person." },
   ],
 
   exploring: [
-    "MSc thesis (in progress): pollutant dispersion in the central valley of Andorra with the R-LINE Gaussian model, traffic emissions and persistent thermal inversions",
+    "Combining my MSc thesis with an internship, to bring what I'm learning into a real-world setting",
+    "Roles in data: data science, data engineering and analytics",
+    "AI engineering: I follow new developments closely (agents, coding assistants, LLMs) and bring them into my workflow to build faster and better",
+    "Weather observation: new ways of collecting data about the atmosphere, from automatic stations to satellites",
     "Atmospheric dynamics and NWP in the MSc programme",
-    "Drought indices (SPI / SPEI) on local station records",
-    "Statistical downscaling of daily temperature to 30-minute curves",
-    "Self-hosting: storage, media services and secure remote access",
   ],
 
   education: [
@@ -157,6 +158,17 @@ export const en: SiteContent = {
         { name: "Self-hosted services" },
         { name: "Storage management" },
         { name: "Web development" },
+      ],
+    },
+    {
+      id: "ai",
+      title: "AI as a working tool",
+      description: "I use AI to be more productive and get further, without giving up rigour or critical thinking: everything it produces, I review, cross-check and understand before accepting it.",
+      items: [
+        { name: "AI coding assistants (Claude Code)", evidence: "This website" },
+        { name: "Language models (ChatGPT, Claude)" },
+        { name: "Prototyping and task automation" },
+        { name: "Critical review and validation of outputs" },
       ],
     },
   ],

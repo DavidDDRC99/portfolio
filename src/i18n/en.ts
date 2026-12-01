@@ -9,7 +9,6 @@ export const en = {
   },
   nav: { home: "Index", lessons: "Lessons", about: "About", projects: "Projects", applications: "Applications", contact: "Contact", menu: "Menu", close: "Close", skip: "Skip to content", language: "Language", homeAria: "David Domínguez Ruiz, home" },
   footer: {
-    builtWith: "Built with Next.js and TypeScript. Charts are drawn from real station data processed with Python.",
     sections: "Sections",
     elsewhere: "Elsewhere",
     data: "Station data: Servei Meteorològic de Catalunya (Meteocat)",
@@ -23,8 +22,6 @@ export const en = {
     allApplications: "← All applications",
     supervisor: "Supervisor",
     stack: "Stack",
-    next: "Next",
-    moreSoon: "More projects will be added here as they are documented.",
   },
   home: {
     hub: {
@@ -58,11 +55,11 @@ export const en = {
     workTitle: "Research, applications",
     workMuted: "and infrastructure",
     approachKicker: "How I work",
-    approachTitle: "Questions first,",
-    approachMuted: "then the tools",
+    approachTitle: "Curiosity,",
+    approachMuted: "and teamwork",
     exploringKicker: "Currently exploring",
     ctaTitle: "Let's\ntalk",
-    ctaBody: "Open to roles and collaborations in meteorology, climate data, Earth observation and renewable energy.",
+    ctaBody: "Open to roles and collaborations in meteorology, data science and engineering, Earth observation and renewable energy.",
     ctaButton: "Contact",
   },
   about: {
@@ -135,7 +132,7 @@ export const en = {
     practical: [
       ["Format", "In person, at the student's home or nearby."],
       ["Area", "Sabadell, Badia del Vallès, Polinyà and Sant Quirze del Vallès."],
-      ["Rate", "€15 per hour. The first lesson is free, so we can meet and see what you need."],
+      ["Rate", "€15 per hour. The first lesson is free, so we can meet, see what you need and you can check whether my way of teaching suits you."],
       ["Languages", "Catalan, Spanish or English."],
     ],
     profileKicker: "Also on tusclasesparticulares",
@@ -342,14 +339,14 @@ export const en = {
       zone: "PRIVATE TAILNET · ENCRYPTED",
       services: "SERVICES",
       nodes: {
-        devices: ["Personal devices", "laptop · phone · tablet · PC", "Every device joins the same private network. Nothing on the server is exposed to the public internet."],
-        tailscale: ["Tailscale", "WireGuard mesh VPN", "Encrypted point-to-point connections between my devices and the server, from home or anywhere else, with no port forwarding on the router."],
+        devices: ["Personal devices", "laptop · phone\ntablet · PC", "Every device joins the same private network. Nothing on the server is exposed to the public internet."],
+        tailscale: ["Tailscale", "mesh VPN\nWireGuard", "A WireGuard mesh VPN connects each device directly to the others instead of routing everything through a central server, and encrypts every link with the WireGuard protocol. That lets me reach the server from home or anywhere else, with no port forwarding on the router."],
         server: ["Debian 13 server", "Huawei MateBook D 15 (2020)", "AMD Ryzen 7 3700U (4C/8T), Radeon Vega 10, 8 GB RAM. A 2020 laptop repurposed as an always-on, low-power machine."],
         nvme: ["512 GB NVMe SSD", "system + services", "Operating system, service configuration and application data live on the internal SSD."],
         hdd: ["4 TB external HDD", "Toshiba Canvio Basics", "Bulk storage for the media library, photos, videos and documents."],
         jellyfin: ["Jellyfin", "films & series", "Media server for films and TV series stored on the external drive."],
         navidrome: ["Navidrome", "music streaming", "Music server with a Subsonic-compatible API, so mobile clients such as Substreamer can connect to it."],
-        files: ["Personal files", "photos · videos · docs", "A single place for personal files instead of scattering them across devices."],
+        files: ["Personal files", "photos · videos\ndocs", "A single place for personal files instead of scattering them across devices."],
       } as Record<string, [string, string, string]>,
     },
   },

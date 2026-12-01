@@ -18,7 +18,6 @@ export type HubLabels = {
  * Landing hub: a compact cobalt panel with who I am in one line, followed by
  * four large tiles that take the visitor straight to the main sections
  * (the VO-evolution project, applications, about/contact, private lessons).
- * Private lessons sit last while that page is still "coming soon".
  */
 export function HomeHero({
   name,
@@ -26,7 +25,6 @@ export function HomeHero({
   labels,
   links,
   featured,
-  apps,
   contact,
 }: {
   name: string;
@@ -34,7 +32,6 @@ export function HomeHero({
   labels: HubLabels;
   links: { classes: string; vo: string; apps: string; info: string };
   featured: { title: string; annual: [number, number | null][]; trend: Trend };
-  apps: string[];
   contact: { email: string | null; linkedin: string | null; github: string | null };
 }) {
   const contactLinks = [
@@ -62,25 +59,20 @@ export function HomeHero({
           <nav aria-label={labels.navLabel} className="mt-6 sm:mt-8">
             <ul className="grid grid-cols-2 gap-2 sm:gap-3">
               <Tile n="01" href={links.vo} copy={labels.vo}>
-                <div className="hidden rounded-xl bg-ink-900 px-3 pt-2 sm:block">
-                  <TrendSparkline annual={featured.annual} trend={featured.trend} color="var(--color-signal)" height={90} label={featured.title} />
+                <div className="flex h-full items-center rounded-xl bg-ink-900 px-2 pt-2">
+                  <TrendSparkline annual={featured.annual} trend={featured.trend} color="var(--color-signal)" width={240} height={200} label={featured.title} />
                 </div>
               </Tile>
 
               <Tile n="02" href={links.apps} copy={labels.apps}>
-                <div className="relative h-[112px] overflow-hidden rounded-xl bg-ink-900">
+                <div className="aspect-square overflow-hidden rounded-xl bg-ink-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/home/apps.webp" alt="" loading="lazy" className="h-full w-full object-cover object-[50%_55%] transition-transform duration-500 group-hover:scale-[1.04]" />
-                  <ul className="absolute bottom-2 left-2 right-2 flex flex-wrap gap-1.5">
-                    {apps.map((a) => (
-                      <li key={a} className="rounded-full bg-white/90 px-3 py-1 text-[12px] text-fog-50 backdrop-blur-sm">{a}</li>
-                    ))}
-                  </ul>
+                  <img src="/images/home/apps.webp" alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 </div>
               </Tile>
 
               <Tile n="03" href={links.info} copy={labels.info}>
-                <ul className="relative z-10 flex flex-wrap gap-1.5">
+                <ul className="relative z-10 flex h-full flex-col items-end justify-end gap-1.5">
                   {contactLinks.map((l) => (
                     <li key={l.label}>
                       <a
@@ -97,9 +89,9 @@ export function HomeHero({
               </Tile>
 
               <Tile n="04" href={links.classes} copy={labels.classes} badge={labels.classes.badge}>
-                <div className="h-[112px] overflow-hidden rounded-xl bg-[#f6eee6]">
+                <div className="aspect-square overflow-hidden rounded-xl bg-[#f6eee6]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/home/classes.webp" alt="" loading="lazy" className="h-full w-full object-cover object-[50%_42%] transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <img src="/images/home/classes.webp" alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 </div>
               </Tile>
             </ul>
@@ -111,36 +103,37 @@ export function HomeHero({
 }
 
 /**
- * One hub tile. The whole card is clickable through a stretched link
- * (an ::after overlay on the title link), so tiles can still contain their
- * own secondary links (raised with `relative z-10`) without nesting <a> tags.
+ * One hub tile: text on the left, a square visual on the right (from `sm`).
+ * The whole card is clickable through a stretched link (an ::after overlay on
+ * the title link), so tiles can still contain their own secondary links
+ * (raised with `relative z-10`) without nesting <a> tags.
  */
 function Tile({ n, href, copy, badge, children }: { n: string; href: string; copy: TileCopy; badge?: string; children?: ReactNode }) {
   return (
-    <li className="group relative flex min-h-[132px] flex-col justify-between gap-3 rounded-2xl bg-white p-4 text-fog-50 shadow-[0_20px_60px_-25px_rgba(5,10,60,0.6)] transition-transform duration-200 focus-within:-translate-y-1 hover:-translate-y-1 sm:min-h-[200px] sm:gap-5 sm:p-6">
-      <div>
-        <div className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-fog-400">
-            <span className="text-signal">{n}</span>
-            <span className="hidden sm:inline">{copy.kicker}</span>
-          </span>
-          {badge && (
-            <span className="rounded-full bg-warm/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-warm">{badge}</span>
-          )}
+    <li className="group relative flex min-h-[132px] gap-4 rounded-2xl bg-white p-4 text-fog-50 shadow-[0_20px_60px_-25px_rgba(5,10,60,0.6)] transition-transform duration-200 focus-within:-translate-y-1 hover:-translate-y-1 sm:min-h-[200px] sm:gap-5 sm:p-5 lg:p-6">
+      <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:gap-5">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-fog-400">
+              <span className="text-signal">{n}</span>
+              <span className="hidden sm:inline">{copy.kicker}</span>
+            </span>
+            {badge && (
+              <span className="rounded-full bg-warm/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-warm">{badge}</span>
+            )}
+          </div>
+          <h2 className="mt-2 text-[19px] font-bold leading-[1.05] tracking-[-0.03em] sm:mt-3 sm:text-[24px] lg:text-[30px]">
+            <Link href={href} className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-white">
+              {copy.title}
+            </Link>
+          </h2>
+          <p className="mt-2 hidden max-w-md text-[14px] leading-relaxed text-fog-400 md:block">{copy.body}</p>
         </div>
-        <h2 className="mt-2 text-[19px] font-bold leading-[1.05] tracking-[-0.03em] sm:mt-3 sm:text-[28px] lg:text-[32px]">
-          <Link href={href} className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-white">
-            {copy.title}
-          </Link>
-        </h2>
-        <p className="mt-2 hidden max-w-md text-[14px] leading-relaxed text-fog-400 sm:block">{copy.body}</p>
-      </div>
-      <div className="flex items-end justify-between gap-4">
-        <div className="hidden min-w-0 flex-1 sm:block">{children}</div>
-        <span className="ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-full border sm:h-10 sm:w-10 border-ink-600 text-fog-50 transition-colors group-hover:border-signal group-hover:bg-signal group-hover:text-white" aria-hidden>
+        <span className="grid h-8 w-8 shrink-0 place-items-center self-end rounded-full border border-ink-600 text-fog-50 transition-colors group-hover:border-signal group-hover:bg-signal group-hover:text-white sm:h-10 sm:w-10 sm:self-start" aria-hidden>
           ↗
         </span>
       </div>
+      {children && <div className="hidden w-[38%] max-w-[220px] shrink-0 self-center sm:block">{children}</div>}
     </li>
   );
 }

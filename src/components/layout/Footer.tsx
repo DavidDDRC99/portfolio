@@ -12,7 +12,6 @@ export function Footer({ locale }: { locale: Locale }) {
         <div>
           <p className="text-lg font-semibold tracking-tight text-fog-50">{profile.name}</p>
           <p className="mt-1 text-sm text-fog-400">{profile.role}</p>
-          <p className="mt-6 max-w-sm text-sm text-fog-500">{d.footer.builtWith}</p>
         </div>
         <div>
           <p className="label mb-3">{d.footer.sections}</p>

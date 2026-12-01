@@ -8,8 +8,9 @@ export const ca: SiteContent = {
     role: "Físic · Estudiant del Màster en Meteorologia",
     intro: [
       "Em vaig graduar en Física a la Universitat Autònoma de Barcelona i ara curso el Màster en Meteorologia a la Universitat de Barcelona.",
-      "La major part del que faig se situa entre el raonament físic i el codi: agafar un conjunt de dades real, netejar-lo fins que sigui fiable, analitzar-lo amb rigor i explicar de manera clara què diu i què no diu.",
+      "M'interessa entendre el món que ens envolta per poder predir-lo millor: com els models meteorològics representen l'atmosfera, i com trobar noves maneres d'observar el planeta que permetin fer anàlisis i prediccions més acurades.",
       "Fora de les classes construeixo coses per a mi mateix: des d'una anàlisi climàtica de llarg termini del Vallès Occidental fins a una aplicació per seguir l'entrenament i un servidor Linux que funciona a casa.",
+      "També faig esport de tota mena: vaig començar amb el tennis, després vaig passar per la gimnàstica i el voleibol, i ara ho combino tot amb gimnàs i calistènia. Fer esport em sembla bàsic per a la salut, tant física com mental.",
     ],
     location: "Àrea de Barcelona, Catalunya",
     portrait: en.profile.portrait,
@@ -39,17 +40,17 @@ export const ca: SiteContent = {
 
   principles: [
     { title: "Primer, la curiositat", body: "La majoria de projectes comencen amb una pregunta que volia respondre, no amb una eina que volia fer servir." },
-    { title: "Sistemes reals, dades reals", body: "Prefereixo observacions imperfectes, amb buits i canvis de sensor, a problemes de joguina nets." },
-    { title: "Construir-ho per entendre-ho", body: "D'un dashboard a un servidor a casa: aprenc un sistema muntant-lo i mantenint-lo en marxa." },
-    { title: "Explicar el que diuen les dades", body: "Una tendència no significativa també és un resultat. Intento no llegir els números més enllà del que permeten." },
+    { title: "Treballar en equip", body: "Les millors idees surten de posar en comú punts de vista diferents. M'agrada col·laborar, escoltar i que es qüestioni la meva feina: els resultats surten més sòlids i més crítics." },
+    { title: "El bon ambient també suma", body: "Un equip on tothom se sent còmode per preguntar i opinar treballa millor i aprèn més de pressa. Hi intento contribuir amb respecte, bon humor i ganes de donar un cop de mà." },
+    { title: "Saber relacionar-se", body: "Explicar bé el que fas i entendre el que necessiten els altres és tan important com la part tècnica. Els anys fent classes m'han ensenyat a adaptar-me a cada persona." },
   ],
 
   exploring: [
-    "TFM (en curs): dispersió de contaminants a la vall central d'Andorra amb el model gaussià R-LINE, emissions de trànsit i inversions tèrmiques persistents",
+    "Compaginar el TFM del màster amb unes pràctiques, per portar el que aprenc a un entorn real",
+    "Feina en el món de les dades: data science, data engineering i analítica",
+    "IA aplicada a l'enginyeria: segueixo de prop les novetats (agents, assistents de programació, LLMs) i les incorporo al meu flux de treball per construir més ràpid i millor",
+    "Observació meteorològica: noves maneres d'obtenir dades de l'atmosfera, de les estacions automàtiques als satèl·lits",
     "Dinàmica atmosfèrica i NWP al màster",
-    "Índexs de sequera (SPI / SPEI) amb sèries d'estacions locals",
-    "Downscaling estadístic de la temperatura diària a corbes de 30 minuts",
-    "Autoallotjament: emmagatzematge, serveis multimèdia i accés remot segur",
   ],
 
   education: [
@@ -151,6 +152,17 @@ export const ca: SiteContent = {
         { name: "Serveis autoallotjats" },
         { name: "Gestió d'emmagatzematge" },
         { name: "Desenvolupament web" },
+      ],
+    },
+    {
+      id: "ai",
+      title: "La IA com a eina de treball",
+      description: "Faig servir la IA per ser més productiu i arribar més lluny, sense renunciar al rigor ni al pensament crític: tot el que genera ho reviso, ho contrasto i ho entenc abans de donar-ho per bo.",
+      items: [
+        { name: "Assistents de programació amb IA (Claude Code)", evidence: "Aquesta web" },
+        { name: "Models de llenguatge (ChatGPT, Claude)" },
+        { name: "Prototipatge i automatització de tasques" },
+        { name: "Revisió i validació crítica dels resultats" },
       ],
     },
   ],
