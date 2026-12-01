@@ -11,6 +11,7 @@ import { stationsData, stationById, mlResults } from "@/lib/meteo";
 import { fmtSigned, fmtP } from "@/lib/format";
 import { getContent, getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { createRich } from "@/components/ui/rich";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -26,6 +27,7 @@ export default async function VOEvolutionPage({ params }: Props) {
   const { locale } = await params;
   const d = getDict(locale);
   const t = d.vo;
+  const rich = createRich(locale);
   const project = getContent(locale).projects.find((p) => p.slug === "vo-evolution")!;
   const nord = stationsData["sbd-nord"];
   const centre = stationsData["sbd-centre"];
@@ -59,7 +61,7 @@ export default async function VOEvolutionPage({ params }: Props) {
             </h1>
             <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <p className="max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl" data-reveal>
-                {t.lead}
+                {rich(t.lead)}
               </p>
               <div className="flex flex-wrap items-center gap-2" data-reveal>
                 <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium text-fog-50 transition-transform hover:-translate-y-0.5">
@@ -102,13 +104,13 @@ export default async function VOEvolutionPage({ params }: Props) {
       <Container as="section" className="scroll-mt-28 pt-20" >
         <div id="overview" className="scroll-mt-28" />
         <SectionHeader index="01" kicker={t.overviewKicker} title={t.overviewTitle}>
-          <p>{t.overviewLead}</p>
+          <p>{rich(t.overviewLead)}</p>
         </SectionHeader>
         <div className="grid gap-3 md:grid-cols-3">
           {t.overviewCards.map(([k, v]) => (
             <div key={k} className="rounded-2xl bg-ink-850 p-5" data-reveal>
               <p className="label">{k}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-fog-200">{v}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-fog-200">{rich(v)}</p>
             </div>
           ))}
         </div>
@@ -118,7 +120,7 @@ export default async function VOEvolutionPage({ params }: Props) {
       <Container as="section" className="pt-24">
         <div id="stations" className="scroll-mt-28" />
         <SectionHeader index="02" kicker={t.stationsKicker} title={t.stationsTitle}>
-          <p>{t.stationsLead}</p>
+          <p>{rich(t.stationsLead)}</p>
         </SectionHeader>
         <div data-reveal><StationMap labels={d.charts} /></div>
       </Container>
@@ -127,7 +129,7 @@ export default async function VOEvolutionPage({ params }: Props) {
       <Container as="section" className="pt-24">
         <div id="data" className="scroll-mt-28" />
         <SectionHeader index="03" kicker={t.dataKicker} title={t.dataTitle}>
-          <p>{t.dataLead}</p>
+          <p>{rich(t.dataLead)}</p>
         </SectionHeader>
         <div className="space-y-6">
           <div data-reveal><TimeSeriesExplorer labels={d.charts} /></div>
@@ -139,7 +141,7 @@ export default async function VOEvolutionPage({ params }: Props) {
       <Container as="section" className="pt-24">
         <div id="trends" className="scroll-mt-28" />
         <SectionHeader index="04" kicker={t.trendsKicker} title={t.trendsTitle}>
-          <p>{t.trendsLead}</p>
+          <p>{rich(t.trendsLead)}</p>
         </SectionHeader>
         <div data-reveal><TrendExplorer labels={d.charts} /></div>
 
@@ -147,16 +149,16 @@ export default async function VOEvolutionPage({ params }: Props) {
           <div className="rounded-2xl bg-ink-850 p-6 sm:p-8">
             <p className="label mb-3">{t.readingLabel}</p>
             <ul className="space-y-3 text-[15px] leading-relaxed text-fog-200">
-              <li>{t.reading.sabadell(fmtSigned(tN.sen_slope_per_decade, 1), fmtP(tN.p_value), fmtSigned(tC.sen_slope_per_decade, 1), fmtP(tC.p_value), tN.first_year, tN.last_year)}</li>
-              <li>{t.reading.vacarisses(tVmin.first_year, tVmin.last_year, fmtSigned(tVmin.sen_slope_per_decade, 2), fmtP(tVmin.p_value), fmtP(tVavg.p_value), fmtP(tVmax.p_value))}</li>
-              <li>{t.reading.tropical(fmtSigned(tnC.sen_slope_per_decade, 1), fmtP(tnC.p_value), fmtP(tnN.p_value))}</li>
+              <li>{rich(t.reading.sabadell(fmtSigned(tN.sen_slope_per_decade, 1), fmtP(tN.p_value), fmtSigned(tC.sen_slope_per_decade, 1), fmtP(tC.p_value), tN.first_year, tN.last_year))}</li>
+              <li>{rich(t.reading.vacarisses(tVmin.first_year, tVmin.last_year, fmtSigned(tVmin.sen_slope_per_decade, 2), fmtP(tVmin.p_value), fmtP(tVavg.p_value), fmtP(tVmax.p_value)))}</li>
+              <li>{rich(t.reading.tropical(fmtSigned(tnC.sen_slope_per_decade, 1), fmtP(tnC.p_value), fmtP(tnN.p_value)))}</li>
               <li>{rainSig.length === 0 ? t.reading.rainNone : t.reading.rainSome(rainSig.map((x) => stationById[x].short).join(", "))}</li>
             </ul>
           </div>
           <div className="rounded-2xl bg-ink-850 p-6 sm:p-8">
             <p className="label mb-3">{t.limitationsLabel}</p>
             <ul className="space-y-3 text-[15px] leading-relaxed text-fog-400">
-              {t.limitations.map((x) => <li key={x}>{x}</li>)}
+              {t.limitations.map((x) => <li key={x}>{rich(x)}</li>)}
             </ul>
           </div>
         </div>
@@ -166,7 +168,7 @@ export default async function VOEvolutionPage({ params }: Props) {
       <Container as="section" className="pt-24">
         <div id="ml" className="scroll-mt-28" />
         <SectionHeader index="05" kicker={t.mlKicker} title={t.mlTitle}>
-          <p>{t.mlLead}</p>
+          <p>{rich(t.mlLead)}</p>
         </SectionHeader>
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <div data-reveal><DiurnalProblem labels={d.charts} /></div>
@@ -174,8 +176,8 @@ export default async function VOEvolutionPage({ params }: Props) {
         </div>
         <div className="mt-8 grid gap-3 md:grid-cols-2" data-reveal>
           <div className="rounded-2xl bg-ink-850 p-6 text-[15px] leading-relaxed text-fog-200 sm:p-8">
-            <p>{t.mlBody(sin.rmse.toFixed(2), mlp.rmse.toFixed(2))}</p>
-            <p className="mt-4 text-fog-400">{t.mlTransfer}</p>
+            <p>{rich(t.mlBody(sin.rmse.toFixed(2), mlp.rmse.toFixed(2)))}</p>
+            <p className="mt-4 text-fog-400">{rich(t.mlTransfer)}</p>
           </div>
           <div className="rounded-2xl bg-ink-850 p-6 sm:p-8">
             <p className="label mb-3">{t.features} ({mlResults.features.length})</p>
@@ -196,7 +198,7 @@ export default async function VOEvolutionPage({ params }: Props) {
                 <h3 className="text-lg font-semibold tracking-tight text-fog-50">{k}</h3>
                 <span className="font-mono text-[11px] text-signal">{String(i + 1).padStart(2, "0")}</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-fog-400">{v}</p>
+              <p className="mt-3 text-sm leading-relaxed text-fog-400">{rich(v)}</p>
             </li>
           ))}
         </ol>
@@ -228,7 +230,7 @@ export default async function VOEvolutionPage({ params }: Props) {
           </div>
           <span className="text-signal transition-transform group-hover:translate-x-1">{d.common.openOnGithub}</span>
         </a>
-        <p className="mt-6 font-mono text-[10.5px] text-fog-500">{t.dataCredit}</p>
+        <p className="mt-6 font-mono text-[10.5px] text-fog-500">{rich(t.dataCredit)}</p>
       </Container>
     </article>
   );

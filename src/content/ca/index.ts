@@ -6,10 +6,9 @@ export const ca: SiteContent = {
   profile: {
     name: "David Domínguez Ruiz",
     role: "Físic · Estudiant del Màster en Meteorologia",
-    tagline: "Estudio com es comporta l'atmosfera i construeixo les eines que necessito per observar-la.",
     intro: [
       "Em vaig graduar en Física a la Universitat Autònoma de Barcelona i ara curso el Màster en Meteorologia a la Universitat de Barcelona.",
-      "La major part del que faig se situa entre el raonament físic i el codi: agafar un conjunt de dades real, netejar-lo fins que sigui fiable, comprovar si un senyal hi és de debò i convertir el resultat en alguna cosa que altres persones puguin explorar.",
+      "La major part del que faig se situa entre el raonament físic i el codi: agafar un conjunt de dades real, netejar-lo fins que sigui fiable, analitzar-lo amb rigor i explicar de manera clara què diu i què no diu.",
       "Fora de les classes construeixo coses per a mi mateix: des d'una anàlisi climàtica de llarg termini del Vallès Occidental fins a una aplicació per seguir l'entrenament i un servidor Linux que funciona a casa.",
     ],
     location: "Àrea de Barcelona, Catalunya",

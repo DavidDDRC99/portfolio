@@ -34,8 +34,22 @@ export default async function ClassesPage({ params }: Props) {
       </PageTitle>
 
       <Container as="section" className="pb-10">
+        <h2 className="label mb-5">{t.subjectsKicker}</h2>
+        <div className="mb-14 grid gap-3 lg:grid-cols-[1fr_1fr_1.1fr]" data-reveal>
+          {t.subjects.map(([title, body]) => (
+            <div key={title} className="flex flex-col justify-between gap-8 rounded-2xl bg-ink-850 p-6 sm:p-8">
+              <h3 className="text-2xl font-bold tracking-[-0.03em] text-fog-50 sm:text-[28px]">{title}</h3>
+              <p className="text-[15px] leading-relaxed text-fog-300">{body}</p>
+            </div>
+          ))}
+          <div className="overflow-hidden rounded-2xl bg-[#f6eee6] sm:col-span-2 lg:col-span-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/home/classes.webp" alt="" className="h-full max-h-[320px] w-full object-cover object-[50%_42%] lg:max-h-none" />
+          </div>
+        </div>
+
         <h2 className="label mb-5">{t.plannedKicker}</h2>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <ul className="grid gap-3 sm:grid-cols-3" data-reveal>
           {t.planned.map(([title, body], i) => (
             <li key={title} className="rounded-2xl border border-dashed border-ink-500 bg-white/40 p-6">
               <span className="font-mono text-[12px] text-fog-500">{String(i + 1).padStart(2, "0")}</span>

@@ -22,7 +22,6 @@ export type HubLabels = {
  */
 export function HomeHero({
   name,
-  tagline,
   role,
   labels,
   links,
@@ -31,7 +30,6 @@ export function HomeHero({
   contact,
 }: {
   name: string;
-  tagline: string;
   role: string;
   labels: HubLabels;
   links: { classes: string; vo: string; apps: string; info: string };
@@ -55,12 +53,9 @@ export function HomeHero({
 
         <div className="mx-auto max-w-[1280px] px-3 pb-3 pt-7 sm:px-8 sm:pb-8 sm:pt-9 lg:px-10">
           {/* Who */}
-          <div className="grid gap-3 px-1 sm:px-0 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/75 sm:text-[12px]">{role}</p>
-              <h1 className="display mt-3 text-[34px] text-white sm:text-[56px] lg:text-[60px] xl:text-[72px]">{name}</h1>
-            </div>
-            <p className="max-w-[340px] text-[14px] leading-snug text-white/85 sm:text-[16px] lg:pb-2">{tagline}</p>
+          <div className="px-1 sm:px-0">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/75 sm:text-[12px]">{role}</p>
+            <h1 className="display mt-3 text-[34px] text-white sm:text-[56px] lg:text-[60px] xl:text-[72px]">{name}</h1>
           </div>
 
           {/* Hub */}
@@ -73,11 +68,15 @@ export function HomeHero({
               </Tile>
 
               <Tile n="02" href={links.apps} copy={labels.apps}>
-                <ul className="flex flex-wrap gap-1.5">
-                  {apps.map((a) => (
-                    <li key={a} className="rounded-full border border-ink-600 px-3 py-1 text-[12px] text-fog-300">{a}</li>
-                  ))}
-                </ul>
+                <div className="relative h-[112px] overflow-hidden rounded-xl bg-ink-900">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/home/apps.webp" alt="" loading="lazy" className="h-full w-full object-cover object-[50%_55%] transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <ul className="absolute bottom-2 left-2 right-2 flex flex-wrap gap-1.5">
+                    {apps.map((a) => (
+                      <li key={a} className="rounded-full bg-white/90 px-3 py-1 text-[12px] text-fog-50 backdrop-blur-sm">{a}</li>
+                    ))}
+                  </ul>
+                </div>
               </Tile>
 
               <Tile n="03" href={links.info} copy={labels.info}>
@@ -98,10 +97,9 @@ export function HomeHero({
               </Tile>
 
               <Tile n="04" href={links.classes} copy={labels.classes} badge={labels.classes.badge}>
-                <div className="flex flex-wrap gap-1.5" aria-hidden>
-                  {["∫", "∑", "√", "π", "Δ", "λ"].map((s) => (
-                    <span key={s} className="grid h-9 w-9 place-items-center rounded-lg bg-ink-900 font-mono text-[15px] text-fog-300">{s}</span>
-                  ))}
+                <div className="h-[112px] overflow-hidden rounded-xl bg-[#f6eee6]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/home/classes.webp" alt="" loading="lazy" className="h-full w-full object-cover object-[50%_42%] transition-transform duration-500 group-hover:scale-[1.04]" />
                 </div>
               </Tile>
             </ul>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { createRich } from "@/components/ui/rich";
 import { Container, SectionHeader, Tag } from "@/components/ui/Container";
 import { ArchitectureDiagram } from "@/components/apps/ArchitectureDiagram";
 
@@ -17,6 +18,7 @@ export default async function HomeServerPage({ params }: Props) {
   const { locale } = await params;
   const d = getDict(locale);
   const t = d.server;
+  const rich = createRich(locale);
   return (
     <article>
       <Container as="header" className="pb-14 pt-16 sm:pt-24">
@@ -25,20 +27,20 @@ export default async function HomeServerPage({ params }: Props) {
         </nav>
         <p className="label mb-4" data-reveal>{t.kicker}</p>
         <h1 className="max-w-4xl text-4xl font-bold leading-[1.0] tracking-[-0.045em] text-fog-50 sm:text-6xl" data-reveal>{t.title}</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fog-300" data-reveal>{t.lead}</p>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fog-300" data-reveal>{rich(t.lead)}</p>
         <div className="mt-6 flex flex-wrap gap-2" data-reveal>{t.tags.map((x) => <Tag key={x}>{x}</Tag>)}</div>
       </Container>
 
       <Container as="section" className="pt-12">
         <SectionHeader index="01" kicker={t.archKicker} title={t.archTitle}>
-          <p>{t.archLead}</p>
+          <p>{rich(t.archLead)}</p>
         </SectionHeader>
         <div data-reveal><ArchitectureDiagram labels={d.charts.diagram} /></div>
       </Container>
 
       <Container as="section" className="pt-24">
         <SectionHeader index="02" kicker={t.hwKicker} title={t.hwTitle}>
-          <p>{t.hwLead}</p>
+          <p>{rich(t.hwLead)}</p>
         </SectionHeader>
         <dl className="divide-y divide-ink-700 rounded-2xl bg-ink-850 px-6" data-reveal>
           {t.specs.map(([k, v]) => (
@@ -56,7 +58,7 @@ export default async function HomeServerPage({ params }: Props) {
           {t.sys.map(([k, v]) => (
             <div key={k} className="rounded-2xl bg-ink-850 p-6" data-reveal>
               <h3 className="text-lg font-semibold tracking-tight text-fog-50">{k}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-fog-400">{v}</p>
+              <p className="mt-3 text-sm leading-relaxed text-fog-400">{rich(v)}</p>
             </div>
           ))}
         </div>
@@ -67,7 +69,7 @@ export default async function HomeServerPage({ params }: Props) {
           <p>{t.chLead}</p>
         </SectionHeader>
         <ul className="grid gap-3 md:grid-cols-2" data-reveal>
-          {t.challenges.map((c) => <li key={c} className="flex gap-4 rounded-2xl bg-ink-850 p-6 text-fog-200"><span className="mt-[11px] h-px w-4 shrink-0 bg-warm" aria-hidden />{c}</li>)}
+          {t.challenges.map((c) => <li key={c} className="flex gap-4 rounded-2xl bg-ink-850 p-6 text-fog-200"><span className="mt-[11px] h-px w-4 shrink-0 bg-warm" aria-hidden /><span>{rich(c)}</span></li>)}
         </ul>
         {/* TODO(David): add the specific problems you hit and how you solved them. */}
       </Container>

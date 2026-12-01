@@ -8,10 +8,9 @@ export const en: SiteContent = {
   profile: {
     name: "David Domínguez Ruiz",
     role: "Physicist · MSc Meteorology student",
-    tagline: "I study how the atmosphere behaves, and I build the tools I need to look at it.",
     intro: [
       "I graduated in Physics at the Universitat Autònoma de Barcelona and I'm now doing the Master's in Meteorology at the Universitat de Barcelona.",
-      "Most of what I do sits between physical reasoning and code: taking a real dataset, cleaning it until it can be trusted, testing whether a signal is actually there, and turning the result into something other people can explore.",
+      "Most of what I do sits between physical reasoning and code: taking a real dataset, cleaning it until it can be trusted, analysing it carefully, and explaining clearly what it does and doesn't show.",
       "Outside coursework I build things for myself, from a long-term climate analysis of the Vallès Occidental to a training tracker and a Linux server that runs in my home.",
     ],
     location: "Barcelona area, Catalonia",

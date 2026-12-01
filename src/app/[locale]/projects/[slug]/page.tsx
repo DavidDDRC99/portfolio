@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getContent, getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { createRich } from "@/components/ui/rich";
 import { Container, Tag } from "@/components/ui/Container";
 
 /** Generic template for "standard" projects. Rich projects have their own route. */
@@ -26,6 +27,7 @@ export default async function ProjectPage({ params }: Props) {
   const p = getContent(locale).projectDetails[slug];
   const d = getDict(locale);
   if (!p) notFound();
+  const rich = createRich(locale);
 
   return (
     <article>
@@ -35,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
         </nav>
         <p className="label mb-4" data-reveal>{p.kicker} · {p.year}</p>
         <h1 className="max-w-4xl text-3xl font-bold leading-[1.02] tracking-[-0.045em] text-fog-50 sm:text-5xl" data-reveal>{p.title}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-fog-300" data-reveal>{p.summary}</p>
+        <p className="mt-6 max-w-2xl text-lg text-fog-300" data-reveal>{rich(p.summary)}</p>
         {p.supervisor && (
           <p className="mt-4 text-sm text-fog-400" data-reveal>
             <span className="label mr-2">{d.common.supervisor}</span>
@@ -48,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
       <Container className="grid gap-14 pt-16 lg:grid-cols-[1fr_300px]">
         <div className="max-w-2xl">
           <div className="space-y-4 text-[17px] leading-relaxed text-fog-200" data-reveal>
-            {p.context.map((c) => <p key={c}>{c}</p>)}
+            {p.context.map((c) => <p key={c}>{rich(c)}</p>)}
           </div>
           {p.sections.map((s, i) => (
             <section key={s.title} className="mt-14" data-reveal>
@@ -56,10 +58,10 @@ export default async function ProjectPage({ params }: Props) {
                 <span className="font-mono text-[11px] text-signal">{String(i + 1).padStart(2, "0")}</span>
                 {s.title}
               </h2>
-              {s.body.length > 0 && <div className="mt-4 space-y-4 leading-relaxed text-fog-300">{s.body.map((b) => <p key={b}>{b}</p>)}</div>}
+              {s.body.length > 0 && <div className="mt-4 space-y-4 leading-relaxed text-fog-300">{s.body.map((b) => <p key={b}>{rich(b)}</p>)}</div>}
               {s.bullets && (
                 <ul className="mt-4 divide-y divide-ink-700 border-y border-ink-700">
-                  {s.bullets.map((b) => <li key={b} className="flex gap-4 py-2.5 text-fog-200"><span className="mt-[11px] h-px w-4 shrink-0 bg-signal" aria-hidden />{b}</li>)}
+                  {s.bullets.map((b) => <li key={b} className="flex gap-4 py-2.5 text-fog-200"><span className="mt-[11px] h-px w-4 shrink-0 bg-signal" aria-hidden /><span>{rich(b)}</span></li>)}
                 </ul>
               )}
             </section>

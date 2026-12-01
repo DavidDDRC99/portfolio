@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getContent, getDict, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { createRich } from "@/components/ui/rich";
 import { Container, SectionHeader, Tag, PageTitle } from "@/components/ui/Container";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -15,13 +16,14 @@ export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   const c = getContent(locale);
   const t = getDict(locale).about;
+  const rich = createRich(locale);
   return (
     <>
       <PageTitle eyebrow={t.eyebrow} title={t.title} muted={t.muted} />
       <Container as="section" className="pb-16">
         <div className="grid gap-12 border-t border-ink-600 pt-12 lg:grid-cols-[1fr_320px]">
           <div className="prose-body max-w-2xl text-xl leading-relaxed tracking-[-0.01em] text-fog-200 sm:text-2xl" data-reveal>
-            {c.profile.intro.map((p) => <p key={p} className="text-fog-100">{p}</p>)}
+            {c.profile.intro.map((p) => <p key={p} className="text-fog-100">{rich(p)}</p>)}
           </div>
           <aside className="border-l border-ink-600 pl-6 text-sm" data-reveal>
             <dl className="space-y-5">
@@ -49,9 +51,9 @@ export default async function AboutPage({ params }: Props) {
               />
               <p className="font-mono text-[11px] text-fog-500">{e.period}{e.status === "in-progress" && <span className="ml-2 text-signal">{t.inProgress}</span>}</p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight text-fog-50">{e.degree}</h3>
-              <p className="text-fog-400">{e.institution}</p>
+              <p className="text-fog-400">{rich(e.institution)}</p>
               <div className="mt-4 flex max-w-2xl flex-wrap gap-1.5">{e.focus.map((f) => <Tag key={f}>{f}</Tag>)}</div>
-              {e.note && <p className="mt-4 max-w-xl text-sm text-fog-400">{e.note}</p>}
+              {e.note && <p className="mt-4 max-w-xl text-sm text-fog-400">{rich(e.note)}</p>}
             </li>
           ))}
         </ol>
@@ -67,7 +69,7 @@ export default async function AboutPage({ params }: Props) {
             <li key={d.title} className="rounded-2xl bg-ink-850 p-6" data-reveal>
               <span className="font-mono text-[11px] text-signal">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-fog-50">{d.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-fog-400">{d.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-fog-400">{rich(d.body)}</p>
             </li>
           ))}
         </ol>
@@ -106,7 +108,7 @@ export default async function AboutPage({ params }: Props) {
           {c.principles.map((p) => (
             <div key={p.title} className="rounded-2xl bg-ink-850 p-6" data-reveal>
               <h3 className="text-lg font-semibold tracking-tight text-fog-50">{p.title}</h3>
-              <p className="mt-2 text-fog-400">{p.body}</p>
+              <p className="mt-2 text-fog-400">{rich(p.body)}</p>
             </div>
           ))}
         </div>

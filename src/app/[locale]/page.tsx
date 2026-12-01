@@ -4,6 +4,7 @@ import { getContent, getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { Container, SectionHeader, Tag } from "@/components/ui/Container";
 import { HomeHero } from "@/components/home/HomeHero";
+import { createRich } from "@/components/ui/rich";
 import { stationsData, mlResults } from "@/lib/meteo";
 import { fmtSigned, fmtP } from "@/lib/format";
 
@@ -19,6 +20,7 @@ export default async function Home({ params }: Props) {
   const c = getContent(locale);
   const t = getDict(locale);
   const r = t.home.readouts;
+  const rich = createRich(locale);
   const nord = stationsData["sbd-nord"];
   const tAvg = nord.variables.t_avg!;
   const tr = tAvg.trend!;
@@ -45,7 +47,6 @@ export default async function Home({ params }: Props) {
     <>
       <HomeHero
         name="David Domínguez Ruiz"
-        tagline={c.profile.tagline}
         role={c.profile.role}
         labels={t.home.hub}
         links={{
@@ -82,13 +83,13 @@ export default async function Home({ params }: Props) {
             </div>
           ))}
         </dl>
-        <p className="mt-4 font-mono text-[11px] text-fog-500">{t.home.readoutNote}</p>
+        <p className="mt-4 font-mono text-[11px] text-fog-500">{rich(t.home.readoutNote)}</p>
       </Container>
 
       {/* ── Featured project ─────────────────────────────── */}
       <Container as="section" className="pt-24 sm:pt-32">
         <SectionHeader index="01" kicker={t.home.featuredKicker} title={t.home.featuredTitle} muted={t.home.featuredMuted}>
-          <p>{featured.summary}</p>
+          <p>{rich(featured.summary)}</p>
         </SectionHeader>
         <Link href={lp(locale, `/projects/${featured.slug}/`)} className="group relative block overflow-hidden rounded-[28px] bg-fog-50 p-6 text-white sm:p-10" data-reveal>
           <div className="grid-bg absolute inset-0 opacity-[0.07]" aria-hidden />
@@ -119,9 +120,7 @@ export default async function Home({ params }: Props) {
 
       {/* ── Selected work ───────────────────────────────── */}
       <Container as="section" className="pt-24 sm:pt-32">
-        <SectionHeader index="02" kicker={t.home.workKicker} title={t.home.workTitle} muted={t.home.workMuted}>
-          <p>{t.home.workLead}</p>
-        </SectionHeader>
+        <SectionHeader index="02" kicker={t.home.workKicker} title={t.home.workTitle} muted={t.home.workMuted} />
         <ul className="border-t border-ink-600">
           {work.map((item, i) => (
             <li key={item.href} data-reveal>
@@ -171,7 +170,7 @@ export default async function Home({ params }: Props) {
             <span className="pill"><span className="h-1.5 w-1.5 rounded-full bg-rain" aria-hidden />{t.home.exploringKicker}</span>
             <ul className="mt-8 space-y-4" data-reveal>
               {c.exploring.map((e) => (
-                <li key={e} className="flex gap-4 text-lg text-fog-100"><span className="mt-[13px] h-px w-6 shrink-0 bg-signal" aria-hidden />{e}</li>
+                <li key={e} className="flex gap-4 text-lg text-fog-100"><span className="mt-[13px] h-px w-6 shrink-0 bg-signal" aria-hidden /><span>{rich(e)}</span></li>
               ))}
             </ul>
           </div>
