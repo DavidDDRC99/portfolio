@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const c = getContent("en");
   const paths = [
-    "/", "/classes/", "/about/", "/projects/", "/applications/", "/contact/",
+    "/", "/about/", "/projects/", "/applications/", "/contact/",
     ...c.projects.map((p) => `/projects/${p.slug}/`),
     ...c.applications.map((a) => `/applications/${a.slug}/`),
   ];

@@ -58,10 +58,14 @@ export function Nav({ labels }: { labels: Dict["nav"] }) {
     }
   }, [locale]);
 
-  const isActive = (path: string) => {
-    const href = lp(locale, path);
-    return path === "/" ? pathname === href || pathname === href.slice(0, -1) : pathname.startsWith(href.replace(/\/$/, ""));
-  };
+  // The most specific nav entry that matches the current path is the active one
+  // (so the meteorology project page highlights "Meteorology", not "Data").
+  const activePath = (() => {
+    const clean = (p: string) => p.replace(/\/$/, "");
+    const hits = nav.filter((n) => (n.path === "/" ? clean(pathname) === clean(lp(locale, "/")) : pathname.startsWith(clean(lp(locale, n.path)))));
+    return hits.sort((a, b) => b.path.length - a.path.length)[0]?.path;
+  })();
+  const isActive = (path: string) => path === activePath;
 
   return (
     <header

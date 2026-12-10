@@ -48,18 +48,18 @@ export default async function Home({ params }: Props) {
       <HomeHero
         name="David Domínguez Ruiz"
         role={c.profile.role}
+        about={t.home.about}
         labels={t.home.hub}
         links={{
-          classes: lp(locale, "/classes/"),
-          vo: lp(locale, `/projects/${featured.slug}/`),
+          research: lp(locale, "/projects/"),
           apps: lp(locale, "/applications/"),
-          info: lp(locale, "/about/"),
+          skills: lp(locale, "/about/#toolkit"),
         }}
         featured={{ title: `Sabadell Nord, ${tr.first_year}–${tr.last_year}`, annual: tAvg.annual, trend: tr }}
-        contact={c.contact}
+        skills={["Python", "NumPy · Pandas", "SciPy", "scikit-learn", "Plotly · Dash", "Jupyter", "Git · GitHub", "Linux (Debian)"]}
       />
 
-      {/* ── Intro + figures ──────────────────────────────── */}
+      {/* ── Intro: who I am ──────────────────────────────── */}
       <Container as="section" className="pt-24 sm:pt-32">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <div data-reveal>
@@ -69,8 +69,14 @@ export default async function Home({ params }: Props) {
             {t.home.introStrong} <span className="text-fog-500">{t.home.introMuted}</span>
           </p>
         </div>
+      </Container>
 
-        <dl className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {/* ── Meteorology project ──────────────────────────── */}
+      <Container as="section" className="pt-24 sm:pt-32">
+        <SectionHeader index="01" kicker={t.home.featuredKicker} title={t.home.featuredTitle} muted={t.home.featuredMuted} />
+        <p className="-mt-4 max-w-3xl text-[17px] leading-relaxed text-fog-300 sm:text-[19px] lg:-mt-6" data-reveal>{t.home.featuredLead}</p>
+
+        <dl className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
           {readouts.map((x) => (
             <div key={x.k} className="flex flex-col justify-between gap-8 rounded-2xl bg-ink-850 p-5 shadow-[0_10px_40px_-25px_rgba(35,64,255,0.5)] sm:p-6">
               <dt className="text-[13px] leading-snug text-fog-300">{x.k}</dt>
@@ -82,14 +88,8 @@ export default async function Home({ params }: Props) {
             </div>
           ))}
         </dl>
-        <p className="mt-4 font-mono text-[11px] text-fog-500">{rich(t.home.readoutNote)}</p>
-      </Container>
+        <p className="mb-10 mt-4 font-mono text-[11px] text-fog-500">{rich(t.home.readoutNote)}</p>
 
-      {/* ── Featured project ─────────────────────────────── */}
-      <Container as="section" className="pt-24 sm:pt-32">
-        <SectionHeader index="01" kicker={t.home.featuredKicker} title={t.home.featuredTitle} muted={t.home.featuredMuted}>
-          <p>{rich(featured.summary)}</p>
-        </SectionHeader>
         <Link href={lp(locale, `/projects/${featured.slug}/`)} className="group relative block overflow-hidden rounded-[28px] bg-fog-50 p-6 text-white sm:p-10" data-reveal>
           <div className="grid-bg absolute inset-0 opacity-[0.07]" aria-hidden />
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-signal/40 blur-3xl" aria-hidden />

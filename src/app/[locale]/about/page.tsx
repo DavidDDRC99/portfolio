@@ -76,7 +76,7 @@ export default async function AboutPage({ params }: Props) {
       </Container>
 
       {/* Skills */}
-      <Container as="section" className="pt-24 sm:pt-32">
+      <Container as="section" id="toolkit" className="scroll-mt-20 pt-24 sm:pt-32">
         <SectionHeader index="03" kicker={t.toolkitKicker} title={t.toolkitTitle}>
           <p>{t.toolkitLead}</p>
         </SectionHeader>
