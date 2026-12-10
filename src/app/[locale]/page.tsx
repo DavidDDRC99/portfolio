@@ -97,7 +97,7 @@ export default async function Home({ params }: Props) {
           <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/60">{featured.kicker} · {featured.year}</p>
-              <p className="display mt-6 text-[48px] text-white sm:text-[84px]">VO&#8209;evolution</p>
+              <p className="display mt-6 break-words text-[min(52px,9vw)] text-white sm:text-[60px] md:text-[72px] lg:text-[64px] xl:text-[88px]">{t.home.featuredKicker}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {featured.tags.map((tag) => <span key={tag} className="rounded-full border border-white/20 px-3 py-1 text-[12px] text-white/80">{tag}</span>)}
               </div>
