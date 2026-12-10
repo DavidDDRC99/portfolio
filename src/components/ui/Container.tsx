@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-export function Container({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "section" | "header" | "article" }) {
-  return <Tag className={`mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10 ${className}`}>{children}</Tag>;
+export function Container({ children, className = "", as: Tag = "div", id }: { children: ReactNode; className?: string; as?: "div" | "section" | "header" | "article"; id?: string }) {
+  return <Tag id={id} className={`mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10 ${className}`}>{children}</Tag>;
 }
 
 /**

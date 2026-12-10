@@ -7,3 +7,11 @@
 /projects/*       /en/projects/:splat   301
 /applications     /en/applications/     301
 /applications/*   /en/applications/:splat 301
+
+# Private lessons page removed (Dec 2026)
+/en/classes/       /en/                  301
+/ca/classes/       /ca/                  301
+/es/classes/       /es/                  301
+/en/classes        /en/                  301
+/ca/classes        /ca/                  301
+/es/classes        /es/                  301

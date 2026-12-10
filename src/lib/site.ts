@@ -7,14 +7,11 @@ export const site = {
     "Physicist and MSc Meteorology student. Climate data analysis, scientific computing, and the software and infrastructure I build along the way.",
 };
 
-/** Tutoring profile on tusclasesparticulares.com, linked from /classes/. */
-export const tutoringProfileUrl = "https://www.tusclasesparticulares.com/profesores/david-dominguez-ruiz7687244.htm";
-
 export const nav = [
   { path: "/", key: "home" },
-  { path: "/classes/", key: "lessons" },
+  { path: "/projects/vo-evolution/", key: "meteorology" },
+  { path: "/projects/", key: "data" },
+  { path: "/applications/", key: "ai" },
   { path: "/about/", key: "about" },
-  { path: "/projects/", key: "projects" },
-  { path: "/applications/", key: "applications" },
   { path: "/contact/", key: "contact" },
 ] as const;
