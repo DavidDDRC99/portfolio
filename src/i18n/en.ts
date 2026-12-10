@@ -45,6 +45,7 @@ export const en = {
       rmse: "°C test RMSE",
       data30: "30-min data",
     },
+    resultsTitle: "Main results",
     readoutNote: "Figures computed from the project's data (Meteocat stations). Trend: Sen's slope, Mann-Kendall test.",
     featuredKicker: "Meteorology project",
     featuredLead: "I gathered up to 30 years of records from three Meteocat weather stations near Sabadell to see how the local climate is changing: temperature, hot days, frost, rain and drought. In Sabadell the average temperature has risen clearly since 2009. For rainfall there's no clear trend yet.",

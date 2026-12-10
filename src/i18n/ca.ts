@@ -44,6 +44,7 @@ export const ca: Dict = {
       rmse: "°C RMSE de test",
       data30: "dades cada 30 min",
     },
+    resultsTitle: "Resultats principals",
     readoutNote: "Xifres calculades a partir de les dades del projecte (estacions de Meteocat). Tendència: pendent de Sen, test de Mann-Kendall.",
     featuredKicker: "Projecte de meteorologia",
     featuredLead: "He reunit fins a 30 anys de registres de tres estacions de Meteocat a prop de Sabadell per veure com canvia el clima local: temperatura, dies de calor, glaçades, pluja i sequera. A Sabadell la temperatura mitjana ha pujat clarament des del 2009. A la pluja, de moment, no s'hi veu cap tendència clara.",

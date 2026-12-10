@@ -76,7 +76,8 @@ export default async function Home({ params }: Props) {
         <SectionHeader index="01" kicker={t.home.featuredKicker} title={t.home.featuredTitle} muted={t.home.featuredMuted} />
         <p className="-mt-4 max-w-3xl text-[17px] leading-relaxed text-fog-300 sm:text-[19px] lg:-mt-6" data-reveal>{t.home.featuredLead}</p>
 
-        <dl className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <h3 className="mt-12 text-[20px] font-semibold tracking-[-0.02em] text-fog-50 sm:text-[24px]" data-reveal>{t.home.resultsTitle}</h3>
+        <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
           {readouts.map((x) => (
             <div key={x.k} className="flex flex-col justify-between gap-8 rounded-2xl bg-ink-850 p-5 shadow-[0_10px_40px_-25px_rgba(35,64,255,0.5)] sm:p-6">
               <dt className="text-[13px] leading-snug text-fog-300">{x.k}</dt>
