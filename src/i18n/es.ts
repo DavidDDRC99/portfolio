@@ -25,14 +25,14 @@ export const es: Dict = {
   home: {
     hub: {
       navLabel: "Secciones principales",
-      research: { kicker: "Proyectos", title: "Proyectos e investigación", body: "El proyecto de meteorología y el TFG de Física en el ICE-CSIC, con métodos, resultados y limitaciones." },
+      research: { kicker: "Proyectos", title: "Proyectos e investigación", body: "El proyecto de meteorología y el TFG de Física en el ICE-CSIC, con métodos, resultados y limitaciones.", images: [{ src: "/images/home/galaxy.webp", alt: "Una galaxia espiral" }, { src: "/images/home/meteo.webp", alt: "Una estación meteorológica: una garita, un pluviómetro y un mástil con anemómetro" }] },
       apps: { kicker: "Hecho con IA", title: "Apps que he hecho con IA", body: "Un dashboard de entrenamiento y un servidor doméstico con Debian." },
       skills: { kicker: "Herramientas", title: "Habilidades", body: "Python, análisis de datos, estadística y aprendizaje automático. Solo herramientas que he usado en un proyecto." },
     },
     about: "Estudié Física en la UAB y ahora hago el Máster en Meteorología en la Universitat de Barcelona. Me gusta trabajar con datos reales, desde limpiar un registro lleno de huecos hasta ver qué dice de verdad, y explicarlo a quien no es especialista. Busco un primer empleo o prácticas en datos o meteorología en el área de Barcelona.",
     introKicker: "Presentación",
-    introStrong: "La física me enseñó a dudar de un resultado antes de fiarme de él.",
-    introMuted: "Seis años dando clases de matemáticas y física me enseñaron a explicarlo. Ahora aplico las dos cosas a la atmósfera y a los datos.",
+    introStrong: "La ciencia es el camino para entender el mundo,",
+    introMuted: "pero es la curiosidad humana la que hace posible el viaje.",
     readouts: {
       trend: "Tendencia de la temperatura media, Sabadell Nord",
       hot: "Días calurosos (T máx ≥ 30 °C), Sabadell Nord",

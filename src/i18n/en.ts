@@ -26,14 +26,14 @@ export const en = {
   home: {
     hub: {
       navLabel: "Main sections",
-      research: { kicker: "Projects", title: "Projects & research", body: "The meteorology project and my Physics thesis at ICE-CSIC, with methods, results and limits." },
+      research: { kicker: "Projects", title: "Projects & research", body: "The meteorology project and my Physics thesis at ICE-CSIC, with methods, results and limits.", images: [{ src: "/images/home/galaxy.webp", alt: "A spiral galaxy" }, { src: "/images/home/meteo.webp", alt: "A weather station: a Stevenson screen, a rain gauge and an anemometer mast" }] },
       apps: { kicker: "Built with AI", title: "Apps I've built with AI", body: "A training dashboard and a self-hosted Debian home server." },
       skills: { kicker: "Toolkit", title: "Skills", body: "Python, data analysis, statistics and machine learning. Only tools I've used in a project." },
     },
     about: "I studied Physics at the UAB and I'm now doing the Master's in Meteorology at the University of Barcelona. I like working with real data, from cleaning a record full of gaps to finding out what it actually says, and explaining the result to people who aren't specialists. I'm looking for a junior role or an internship in data or meteorology in the Barcelona area.",
     introKicker: "Introduction",
-    introStrong: "Physics taught me to question a result before trusting it.",
-    introMuted: "Six years of teaching maths and physics taught me to explain it. Now I apply both to the atmosphere and to data.",
+    introStrong: "Science is the path to understanding the world,",
+    introMuted: "but it is human curiosity that makes the journey possible.",
     readouts: {
       trend: "Mean temperature trend, Sabadell Nord",
       hot: "Hot days (T max ≥ 30 °C), Sabadell Nord",

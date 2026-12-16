@@ -5,32 +5,27 @@ export function Container({ children, className = "", as: Tag = "div", id }: { c
 }
 
 /**
- * Section heading in the editorial style: a pill eyebrow, a heavy title
- * (optionally with a muted second line) and a short lead on the right.
+ * Section heading in the editorial style: a heavy title (optionally with a
+ * muted second line) and a short lead on the right. `index` and `kicker` are
+ * accepted for older call sites but no longer shown (David, 2026-12-16: the
+ * "01 …" pills repeated what the title already said).
  */
 export function SectionHeader({
-  index,
   title,
   muted,
-  kicker,
   children,
 }: {
+  /** Not shown any more; kept so older call sites still type-check. */
   index?: string;
   title: string;
   muted?: string;
+  /** Not shown any more; kept so older call sites still type-check. */
   kicker?: string;
   children?: ReactNode;
 }) {
   return (
     <div className="mb-10 grid gap-6 lg:mb-14 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16" data-reveal>
       <div>
-        {(index || kicker) && (
-          <span className="pill mb-5">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden />
-            {index && <span className="text-fog-500">{index}</span>}
-            {kicker}
-          </span>
-        )}
         <h2 className="max-w-4xl text-[32px] font-bold leading-[1.02] tracking-[-0.035em] text-fog-50 sm:text-[44px] lg:text-[52px]">
           {title}
           {muted && <span className="block text-fog-500">{muted}</span>}

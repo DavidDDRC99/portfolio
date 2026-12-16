@@ -25,14 +25,14 @@ export const ca: Dict = {
   home: {
     hub: {
       navLabel: "Seccions principals",
-      research: { kicker: "Projectes", title: "Projectes i recerca", body: "El projecte de meteorologia i el TFG de Física a l'ICE-CSIC, amb mètodes, resultats i limitacions." },
+      research: { kicker: "Projectes", title: "Projectes i recerca", body: "El projecte de meteorologia i el TFG de Física a l'ICE-CSIC, amb mètodes, resultats i limitacions.", images: [{ src: "/images/home/galaxy.webp", alt: "Una galàxia espiral" }, { src: "/images/home/meteo.webp", alt: "Una estació meteorològica: una garita, un pluviòmetre i un pal amb anemòmetre" }] },
       apps: { kicker: "Fet amb IA", title: "Apps que he fet amb IA", body: "Un dashboard d'entrenament i un servidor domèstic amb Debian." },
       skills: { kicker: "Eines", title: "Habilitats", body: "Python, anàlisi de dades, estadística i aprenentatge automàtic. Només eines que he fet servir en un projecte." },
     },
     about: "Vaig estudiar Física a la UAB i ara faig el Màster en Meteorologia a la Universitat de Barcelona. M'agrada treballar amb dades reals, des de netejar un registre ple de forats fins a veure què diu de veritat, i explicar-ho a qui no és especialista. Busco una primera feina o unes pràctiques en dades o meteorologia a l'àrea de Barcelona.",
     introKicker: "Presentació",
-    introStrong: "La física m'ha ensenyat a dubtar d'un resultat abans de fiar-me'n.",
-    introMuted: "Sis anys fent classes de matemàtiques i física m'han ensenyat a explicar-lo. Ara aplico totes dues coses a l'atmosfera i a les dades.",
+    introStrong: "La ciència és el camí per entendre el món,",
+    introMuted: "però és la curiositat humana la que fa possible el viatge.",
     readouts: {
       trend: "Tendència de la temperatura mitjana, Sabadell Nord",
       hot: "Dies calorosos (T màx ≥ 30 °C), Sabadell Nord",
