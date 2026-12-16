@@ -55,25 +55,19 @@ export default async function Home({ params }: Props) {
           apps: lp(locale, "/applications/"),
           skills: lp(locale, "/about/#toolkit"),
         }}
-        featured={{ title: `Sabadell Nord, ${tr.first_year}–${tr.last_year}`, annual: tAvg.annual, trend: tr }}
         skills={["Python", "NumPy · Pandas", "SciPy", "scikit-learn", "Plotly · Dash", "Jupyter", "Git · GitHub", "Linux (Debian)"]}
       />
 
       {/* ── Intro: who I am ──────────────────────────────── */}
       <Container as="section" className="pt-24 sm:pt-32">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <div data-reveal>
-            <span className="pill"><span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden />{t.home.introKicker}</span>
-          </div>
-          <p className="text-[26px] font-medium leading-[1.2] tracking-[-0.025em] text-fog-50 sm:text-[34px]" data-reveal>
-            {t.home.introStrong} <span className="text-fog-500">{t.home.introMuted}</span>
-          </p>
-        </div>
+        <p className="max-w-4xl text-[26px] font-medium leading-[1.2] tracking-[-0.025em] text-fog-50 sm:text-[34px] lg:ml-auto lg:max-w-[760px]" data-reveal>
+          {t.home.introStrong} <span className="text-fog-500">{t.home.introMuted}</span>
+        </p>
       </Container>
 
       {/* ── Meteorology project ──────────────────────────── */}
       <Container as="section" className="pt-24 sm:pt-32">
-        <SectionHeader index="01" kicker={t.home.featuredKicker} title={t.home.featuredTitle} muted={t.home.featuredMuted} />
+        <SectionHeader title={t.home.featuredKicker} />
         <p className="-mt-4 max-w-3xl text-[17px] leading-relaxed text-fog-300 sm:text-[19px] lg:-mt-6" data-reveal>{t.home.featuredLead}</p>
 
         <h3 className="mt-12 text-[20px] font-semibold tracking-[-0.02em] text-fog-50 sm:text-[24px]" data-reveal>{t.home.resultsTitle}</h3>
@@ -120,7 +114,7 @@ export default async function Home({ params }: Props) {
 
       {/* ── Selected work ───────────────────────────────── */}
       <Container as="section" className="pt-24 sm:pt-32">
-        <SectionHeader index="02" kicker={t.home.workKicker} title={t.home.workTitle} muted={t.home.workMuted} />
+        <SectionHeader title={t.home.workTitle} muted={t.home.workMuted} />
         <ul className="border-t border-ink-600">
           {work.map((item, i) => (
             <li key={item.href} data-reveal>
@@ -143,9 +137,6 @@ export default async function Home({ params }: Props) {
         <div className="band relative overflow-hidden rounded-[22px] py-16 text-white sm:rounded-[32px] sm:py-24">
           <Container>
             <div className="mb-12" data-reveal>
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-white">
-                <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden /><span className="text-white/60">03</span>{t.home.approachKicker}
-              </span>
               <h2 className="text-[32px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[44px] lg:text-[52px]">
                 {t.home.approachTitle}<span className="block text-white/55">{t.home.approachMuted}</span>
               </h2>
