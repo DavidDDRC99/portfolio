@@ -41,7 +41,7 @@ public/_redirects           old language-less URLs → /en/…
 - **Portrait photo**: put it in `public/images/portrait.png` and set `profile.portrait` to `"/images/portrait.png"` in each content file.
 
 ### Regenerating the meteorological data
-Requires Python with pandas, scipy and statsmodels:
+Requires Python with pandas, scipy, statsmodels and spei:
 ```bash
 python scripts/build_meteo_data.py ../projects/meteorological-project/source-code public/data/meteo
 ```

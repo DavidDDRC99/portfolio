@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Arrow } from "@/components/ui/Arrow";
 import { getContent, getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { Container, Tag, PageTitle } from "@/components/ui/Container";
@@ -36,7 +37,7 @@ export default async function ApplicationsPage({ params }: Props) {
                 </div>
                 <div className="flex items-start justify-between gap-4 md:flex-col md:items-end">
                   <span className="flex items-center gap-2 rounded-full bg-rain/10 px-3 py-1 font-mono text-[11px] text-rain"><span className="h-1.5 w-1.5 rounded-full bg-rain" aria-hidden />{a.status}</span>
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-ink-600 text-lg text-fog-50 transition-all group-hover:border-signal group-hover:bg-signal group-hover:text-white" aria-label={d.common.details}>↗</span>
+                  <span className="grid h-12 w-12 place-items-center rounded-full border border-ink-600 text-lg text-fog-50 transition-all group-hover:border-signal group-hover:bg-signal group-hover:text-white" aria-label={d.common.details}><Arrow direction="up-right" size={22} /></span>
                 </div>
               </Link>
             </li>

@@ -29,6 +29,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(REPO / "scripts"))
 from statistical_tests import mann_kendall, sens_slope  # noqa: E402  (repo module)
+from drought_analysis import _SUN_HOURS_41N, compute_index  # noqa: E402  (repo module, needs `spei`)
 
 DATA = REPO / "Cleaned Data"
 
@@ -181,10 +182,64 @@ def diurnal_samples() -> dict:
     return picks
 
 
+# Sabadell Centre is excluded: too many months fail the coverage rule, which
+# leaves too few six-month windows to fit a distribution per calendar month.
+DROUGHT_STATIONS = ["sbd-nord", "vacarisses"]
+DROUGHT_TIMESCALE = 6
+DROUGHT_THRESHOLD = -1.0
+
+
+def drought_payload(station: str) -> dict:
+    """
+    SPEI-6 with the repository's method (Thornthwaite PET, log-logistic fit),
+    with two differences: months need MONTH_MIN_COVERAGE, and the heat index J
+    comes from the station climatology. The repo sums J year by year, which
+    inflates PET in the incomplete first and last years of a record.
+    """
+    df = load(station)
+    rain = aggregate(df["rain_mm"].astype(float), "sum", "MS", MONTH_MIN_COVERAGE)
+    temp = aggregate(df["T_avg"].astype(float), "mean", "MS", MONTH_MIN_COVERAGE)
+
+    clim = temp.groupby(temp.index.month).mean()
+    j = ((clim.clip(lower=0) / 5) ** 1.514).sum()
+    alpha = 6.75e-7 * j**3 - 7.71e-5 * j**2 + 1.792e-2 * j + 0.49239
+    sun = np.array([_SUN_HOURS_41N[m - 1] for m in temp.index.month])
+    pet = 16 * (10 * temp.clip(lower=0.001) / j) ** alpha * (sun / 12) * (temp.index.days_in_month / 30)
+
+    # Sum here, on the full calendar, so a gap invalidates every window touching it.
+    balance = (rain - pet).rolling(DROUGHT_TIMESCALE, min_periods=DROUGHT_TIMESCALE).sum()
+    spei = compute_index(balance.dropna(), "spei", timescale=0).reindex(balance.index)
+    spei = spei.loc[spei.first_valid_index():spei.last_valid_index()]
+    dry = spei < DROUGHT_THRESHOLD
+
+    episodes = []
+    for _, run in spei[dry].groupby((~dry).cumsum()[dry]):
+        episodes.append({
+            "start": run.index[0].strftime("%Y-%m"),
+            "end": run.index[-1].strftime("%Y-%m"),
+            "months": int(len(run)),
+            "min": r(run.min()),
+        })
+
+    years = spei.index.year
+    per_year = dry.groupby(years).sum().where(spei.groupby(years).count() == 12)
+    return {
+        "monthly": [[d.strftime("%Y-%m"), r(v)] for d, v in spei.items()],
+        "months_valid": int(spei.notna().sum()),
+        "months_drought": int(dry.sum()),
+        "driest": [spei.idxmin().strftime("%Y-%m"), r(spei.min())],
+        "episodes": episodes,
+        "trend": trend_block(per_year.index.to_numpy(), per_year.to_numpy(dtype=float)),
+    }
+
+
 def main():
     stations = {s: station_payload(s) for s in STATIONS}
     (OUT / "stations.json").write_text(json.dumps(stations, separators=(",", ":")))
     (OUT / "diurnal.json").write_text(json.dumps(diurnal_samples(), separators=(",", ":")))
+
+    drought = {s: drought_payload(s) for s in DROUGHT_STATIONS}
+    (OUT / "drought.json").write_text(json.dumps(drought, separators=(",", ":")))
 
     # Short human-readable digest printed for review.
     for sid, st in stations.items():
