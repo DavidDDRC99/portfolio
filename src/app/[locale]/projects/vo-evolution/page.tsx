@@ -6,6 +6,7 @@ import { StationMap } from "@/components/meteo/StationMap";
 import { TimeSeriesExplorer } from "@/components/meteo/TimeSeriesExplorer";
 import { Climatology } from "@/components/meteo/Climatology";
 import { TrendExplorer } from "@/components/meteo/TrendExplorer";
+import { DroughtExplorer } from "@/components/meteo/DroughtExplorer";
 import { DiurnalProblem, ModelComparison } from "@/components/meteo/MachineLearning";
 import { stationsData, stationById, mlResults } from "@/lib/meteo";
 import { fmtSigned, fmtP } from "@/lib/format";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta(locale, "/projects/vo-evolution/", t.metaTitle, t.metaDescription);
 }
 
-const SECTION_IDS = ["overview", "stations", "data", "trends", "ml", "method", "stack"] as const;
+const SECTION_IDS = ["overview", "stations", "data", "trends", "drought", "ml", "method", "stack"] as const;
 
 export default async function VOEvolutionPage({ params }: Props) {
   const { locale } = await params;
@@ -54,8 +55,8 @@ export default async function VOEvolutionPage({ params }: Props) {
             <nav aria-label="Breadcrumb" className="mb-10 font-mono text-[11px] text-white/60">
               <Link href={lp(locale, "/projects/")} className="hover:text-white">{d.nav.projects}</Link> <span aria-hidden>/</span> <span className="text-white">VO-evolution</span>
             </nav>
-            <p className="mb-5 font-mono text-[12px] uppercase tracking-[0.1em] text-white/80" data-reveal>{project.kicker} · {project.year}</p>
-            <h1 className="display text-[15vw] text-white sm:text-[12vw] lg:text-[150px]" data-reveal>
+            <p className="display mb-4 text-[5.9vw] text-white/80 sm:mb-5 sm:text-[6vw] xl:text-[72px]" data-reveal>{t.headerKicker}</p>
+            <h1 className="display text-[11.8vw] text-white sm:text-[12vw] lg:text-[150px]" data-reveal>
               VO&#8209;evolution
               <span className="sr-only">{t.srTitle}</span>
             </h1>
@@ -164,10 +165,19 @@ export default async function VOEvolutionPage({ params }: Props) {
         </div>
       </Container>
 
-      {/* ── 05 Machine learning ──────────────────────────── */}
+      {/* ── 05 Drought ───────────────────────────────────── */}
+      <Container as="section" className="pt-24">
+        <div id="drought" className="scroll-mt-28" />
+        <SectionHeader index="05" kicker={t.droughtKicker} title={t.droughtTitle}>
+          <p>{rich(t.droughtLead)}</p>
+        </SectionHeader>
+        <div data-reveal><DroughtExplorer labels={d.charts} /></div>
+      </Container>
+
+      {/* ── 06 Machine learning ──────────────────────────── */}
       <Container as="section" className="pt-24">
         <div id="ml" className="scroll-mt-28" />
-        <SectionHeader index="05" kicker={t.mlKicker} title={t.mlTitle}>
+        <SectionHeader index="06" kicker={t.mlKicker} title={t.mlTitle}>
           <p>{rich(t.mlLead)}</p>
         </SectionHeader>
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
@@ -187,10 +197,10 @@ export default async function VOEvolutionPage({ params }: Props) {
         </div>
       </Container>
 
-      {/* ── 06 Methodology ───────────────────────────────── */}
+      {/* ── 07 Methodology ───────────────────────────────── */}
       <Container as="section" className="pt-24">
         <div id="method" className="scroll-mt-28" />
-        <SectionHeader index="06" kicker={t.methodKicker} title={t.methodTitle} />
+        <SectionHeader index="07" kicker={t.methodKicker} title={t.methodTitle} />
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {t.method.map(([k, v], i) => (
             <li key={k} className="rounded-2xl bg-ink-850 p-6" data-reveal>
@@ -204,10 +214,10 @@ export default async function VOEvolutionPage({ params }: Props) {
         </ol>
       </Container>
 
-      {/* ── 07 Stack & repository ────────────────────────── */}
+      {/* ── 08 Stack & repository ────────────────────────── */}
       <Container as="section" className="pt-24">
         <div id="stack" className="scroll-mt-28" />
-        <SectionHeader index="07" kicker={t.stackKicker} title={t.stackTitle} />
+        <SectionHeader index="08" kicker={t.stackKicker} title={t.stackTitle} />
         <div className="grid gap-3 md:grid-cols-[1fr_1fr_1.2fr]">
           {t.stackGroups.map(([k, items]) => (
             <div key={k as string} className="rounded-2xl bg-ink-850 p-6" data-reveal>

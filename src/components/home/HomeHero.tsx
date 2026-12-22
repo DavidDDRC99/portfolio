@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Arrow } from "@/components/ui/Arrow";
 import { IsobarField } from "@/components/home/IsobarField";
 
 type TileCopy = { kicker: string; title: string; body: string };
@@ -102,7 +103,7 @@ function Tile({ href, copy, children }: { href: string; copy: TileCopy; children
           </h2>
         </div>
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink-600 text-fog-50 transition-colors group-hover:border-signal group-hover:bg-signal group-hover:text-white sm:h-10 sm:w-10" aria-hidden>
-          →
+          <Arrow />
         </span>
       </div>
       <p className="text-[14px] leading-relaxed text-fog-400">{copy.body}</p>

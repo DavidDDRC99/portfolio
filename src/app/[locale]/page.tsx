@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getContent, getDict, lp, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { Container, SectionHeader, Tag } from "@/components/ui/Container";
+import { Arrow } from "@/components/ui/Arrow";
 import { HomeHero } from "@/components/home/HomeHero";
 import { createRich } from "@/components/ui/rich";
 import { stationsData, mlResults } from "@/lib/meteo";
@@ -116,16 +117,15 @@ export default async function Home({ params }: Props) {
       <Container as="section" className="pt-24 sm:pt-32">
         <SectionHeader title={t.home.workTitle} muted={t.home.workMuted} />
         <ul className="border-t border-ink-600">
-          {work.map((item, i) => (
+          {work.map((item) => (
             <li key={item.href} data-reveal>
-              <Link href={item.href} className="group grid gap-4 border-b border-ink-600 py-8 sm:grid-cols-[90px_1fr_auto] sm:items-start sm:gap-8 sm:py-10">
-                <span className="flex items-center gap-2 font-mono text-[12px] text-fog-400"><span className="h-1.5 w-1.5 rounded-full bg-warm" aria-hidden />{String(i + 1).padStart(3, "0")}</span>
+              <Link href={item.href} className="group grid gap-4 border-b border-ink-600 py-8 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-8 sm:py-10">
                 <div>
                   <p className="text-[24px] font-bold uppercase leading-[1.05] tracking-[-0.03em] text-fog-50 transition-colors group-hover:text-signal sm:text-[34px]">{item.title}</p>
                   <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-fog-400">{item.summary}</p>
                   <div className="mt-5 flex flex-wrap gap-2">{item.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
                 </div>
-                <span className="hidden h-12 w-12 place-items-center rounded-full border border-ink-600 bg-white/50 text-lg text-fog-50 transition-all group-hover:border-signal group-hover:bg-signal group-hover:text-white sm:grid" aria-hidden>↗</span>
+                <span className="hidden h-12 w-12 place-items-center rounded-full border border-ink-600 bg-white/50 text-lg text-fog-50 transition-all group-hover:border-signal group-hover:bg-signal group-hover:text-white sm:grid" aria-hidden><Arrow direction="up-right" size={22} /></span>
               </Link>
             </li>
           ))}
@@ -142,10 +142,9 @@ export default async function Home({ params }: Props) {
               </h2>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {c.principles.map((p, i) => (
+              {c.principles.map((p) => (
                 <div key={p.title} className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm" data-reveal>
-                  <span className="font-mono text-[12px] text-white/70">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-10 text-xl font-semibold tracking-tight">{p.title}</h3>
+                  <h3 className="text-xl font-semibold tracking-tight">{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/80">{p.body}</p>
                 </div>
               ))}
@@ -158,8 +157,7 @@ export default async function Home({ params }: Props) {
       <Container as="section" className="pt-24 sm:pt-32">
         <div className="grid gap-10 rounded-[28px] bg-ink-850 p-6 sm:p-10 lg:grid-cols-[1fr_1fr]">
           <div>
-            <span className="pill"><span className="h-1.5 w-1.5 rounded-full bg-rain" aria-hidden />{t.home.exploringKicker}</span>
-            <ul className="mt-8 space-y-4" data-reveal>
+            <ul className="space-y-4" data-reveal>
               {c.exploring.map((e) => (
                 <li key={e} className="flex gap-4 text-lg text-fog-100"><span className="mt-[13px] h-px w-6 shrink-0 bg-signal" aria-hidden /><span>{rich(e)}</span></li>
               ))}
