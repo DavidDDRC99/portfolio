@@ -56,7 +56,7 @@ export default async function VOEvolutionPage({ params }: Props) {
               <Link href={lp(locale, "/projects/")} className="hover:text-white">{d.nav.projects}</Link> <span aria-hidden>/</span> <span className="text-white">VO-evolution</span>
             </nav>
             <p className="display mb-4 text-[5.9vw] text-white/80 sm:mb-5 sm:text-[6vw] xl:text-[72px]" data-reveal>{t.headerKicker}</p>
-            <h1 className="display text-[11.8vw] text-white sm:text-[12vw] lg:text-[150px]" data-reveal>
+            <h1 className="display text-[11.8vw] text-white sm:text-[12vw] xl:text-[150px]" data-reveal>
               VO&#8209;evolution
               <span className="sr-only">{t.srTitle}</span>
             </h1>
